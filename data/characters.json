@@ -35,16 +35,19 @@
   },
   "lushi": {
    "n": "노식",
+   "img": "lushi",
    "ch": "盧",
    "side": "han"
   },
   "huangfusong": {
    "n": "황보숭",
+   "img": "huangfusong",
    "ch": "皇",
    "side": "han"
   },
   "zhujun": {
    "n": "주준",
+   "img": "zhujun",
    "ch": "朱",
    "side": "han"
   },
