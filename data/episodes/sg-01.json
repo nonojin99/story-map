@@ -1,0 +1,119 @@
+{
+  "id": "sg-01",
+  "series": "삼국지",
+  "title": "1화 · 하늘이 누렇게 물들던 해",
+  "map": "han",
+  "bar": ["yellow", "han"],
+  "card": "카드뉴스 「삼국지 1화 · 하늘이 누렇게 물들던 해」",
+  "intro": "탭해서 시작하세요. 지도 위의 <em>얼굴 말</em>이 직접 움직이며 이야기를 보여 줘요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "노란 두건의 봉기", "서기 184년 봄"], "card": ["장면 1", "노란 두건의 봉기", "184년, 한나라"]},
+      {"spawn": "han", "char": "hejin", "at": "luoyang", "pips": 4},
+      {"say": "narr", "text": "지금은 서기 184년, 중국의 <em>한나라</em>. 황제 곁의 신하들은 뇌물에 빠졌고, 가뭄과 세금에 백성은 굶주렸어요.", "tip": "가운데 빨간 말은 수도 <b>낙양</b>을 지키는 조정의 <b>하진</b>이에요."}
+    ]},
+    {"do": [
+      {"cam": "julu", "dy": -10, "w": 330, "wait": true},
+      {"spawn": "zj", "char": "zhangjiao", "at": "julu", "pips": 3, "size": 1.15},
+      {"bang": "zj"},
+      {"say": "zhangjiao", "text": "\"푸른 하늘은 죽었다! 이제 <em>누런 하늘</em>이 일어설 것이다!\"", "tip": "장각은 병을 고친다는 소문으로 신도 수십만을 모은 <b>태평도</b>의 우두머리예요."}
+    ]},
+    {"do": [
+      {"cam": "julu", "dx": -10, "dy": 40, "w": 520},
+      {"say": "narr", "text": "같은 날, 여덟 곳에서 동시에 <em>노란 두건</em>을 두른 사람들이 들고일어났어요.", "tip": "<b>황건적(黃巾賊)</b> = 노란(黃) 두건(巾)을 쓴 도적(賊). 조정이 붙인 이름이에요."},
+      {"paint": "yellow", "near": "julu", "r": 60},
+      {"wait": 260}, {"spawn": "r0", "char": "rebel", "at": "linzi", "pips": 2, "size": 0.8, "claim": {"f": "yellow", "r": 54}},
+      {"wait": 260}, {"spawn": "r1", "char": "rebel", "at": "xiapi", "pips": 2, "size": 0.8, "claim": {"f": "yellow", "r": 54}},
+      {"wait": 260}, {"spawn": "r2", "char": "rebel", "at": "ji", "pips": 2, "size": 0.8, "claim": {"f": "yellow", "r": 54}},
+      {"wait": 260}, {"spawn": "r3", "char": "rebel", "at": "dongjun", "pips": 2, "size": 0.8, "claim": {"f": "yellow", "r": 54}},
+      {"wait": 260}, {"spawn": "r4", "char": "rebel", "at": "nanyang", "pips": 2, "size": 0.8, "claim": {"f": "yellow", "r": 54}},
+      {"wait": 260}, {"spawn": "r5", "char": "rebel", "at": "shouchun", "pips": 2, "size": 0.8, "claim": {"f": "yellow", "r": 54}},
+      {"wait": 260}, {"spawn": "r6", "char": "rebel", "at": "yingchuan", "pips": 2, "size": 0.8, "claim": {"f": "yellow", "r": 54}},
+      {"wait": 260}, {"spawn": "r7", "char": "rebel", "at": "runan", "pips": 2, "size": 0.8, "claim": {"f": "yellow", "r": 54}}
+    ]},
+    {"do": [
+      {"cam": "luoyang", "dx": 20, "dy": -20, "w": 560, "wait": true},
+      {"say": "narr", "text": "지도 위 막대를 보세요. 하루아침에 나라의 <em>절반 가까이</em>가 노랗게 물들었어요. 그것도 수도 낙양 바로 코앞까지!"}
+    ]},
+    {"do": [
+      {"scene": [2, "조정의 반격", "184년 3월"], "card": ["장면 2", "조정의 반격", "184년 3월"]},
+      {"focus": ["han"]},
+      {"say": "hejin", "text": "\"도성 문을 모두 걸어 잠가라! 장군들은 당장 출동하라!\"", "tip": "이때 황제의 처남 <b>하진</b>이 군대 총사령관(대장군)이 됐어요."},
+      {"bang": "han"}
+    ]},
+    {"do": [
+      {"spawn": "lu", "char": "lushi", "at": "luoyang", "pips": 3},
+      {"spawn": "hu", "char": "huangfusong", "at": "luoyang", "pips": 2},
+      {"focus": ["han", "lu", "hu", "zj", "r6"]},
+      {"say": "narr", "text": "작전은 두 갈래. <em>노식</em>은 북쪽 장각의 본거지로, <em>황보숭</em>은 낙양 바로 앞 영천으로 향했어요.", "tip": "적의 <b>우두머리</b>와 <b>수도를 위협하는 무리</b>부터 친다 — 지도로 보면 이유가 보여요."},
+      {"par": [
+        {"walk": "lu", "to": {"place": "guangzong", "dx": -12, "dy": 14}, "ms": 1800},
+        {"walk": "hu", "to": {"place": "changshe", "dx": -14, "dy": 6}, "ms": 1500}
+      ]}
+    ]},
+    {"do": [
+      {"scene": [3, "탁현의 세 사람", "184년 봄"], "card": ["장면 3", "탁현의 세 사람", "유주 탁현"]},
+      {"cam": "zhuo", "dy": 10, "w": 200, "wait": true},
+      {"focus": ["r2"]},
+      {"spawn": "lb", "char": "liubei", "at": {"place": "zhuo", "dx": -10, "dy": 18}},
+      {"say": "liubei", "text": "\"도적은 들끓고 백성은 굶주리는데… 나라를 구하고 싶어도 나는 힘이 없구나.\"", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"spawn": "zf", "char": "zhangfei", "at": {"place": "zhuo", "dx": 22, "dy": 22}},
+      {"bang": "zf"},
+      {"say": "zhangfei", "text": "\"하하하! 한숨만 쉬면 뭐 하오? 나랑 같이 싸웁시다!\"", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"spawn": "gy", "char": "guanyu", "at": {"place": "zhuo", "dx": -38, "dy": 4}},
+      {"say": "guanyu", "text": "\"나도 의병에 들려고 이 길을 왔소. 함께하겠소.\"", "chip": "소설 장면", "tip": "세 사람이 복숭아밭에서 형제를 맺는 <b>도원결의</b>는 소설 이야기. 하지만 셋이 형제처럼 지낸 건 역사에도 적혀 있어요."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "세 사람은 의병을 모아 고향을 휩쓴 황건과 맞섰어요. 지도에서 노란 땅이 다시 조정 색으로 돌아오는 걸 보세요."},
+      {"par": [
+        {"walk": "lb", "to": {"tok": "r2", "dx": -10, "dy": 4}, "ms": 900},
+        {"walk": "zf", "to": {"tok": "r2", "dx": 12, "dy": 6}, "ms": 900},
+        {"walk": "gy", "to": {"tok": "r2", "dx": -2, "dy": -12}, "ms": 900}
+      ]},
+      {"pips": "r2", "n": 0}, {"fall": "r2"},
+      {"paint": "han", "near": "ji", "r": 75},
+      {"burst": {"tok": "r2"}, "color": "#3f7d4e"}
+    ]},
+    {"do": [
+      {"scene": [4, "장사의 불", "184년 5월"], "card": ["장면 4", "장사의 불", "예주 영천군 장사"]},
+      {"cam": "changshe", "dx": 10, "w": 230, "wait": true},
+      {"focus": ["hu", "r6", "cc"]},
+      {"size": "r6", "v": 1.15}, {"pips": "r6", "n": 6},
+      {"walk": "r6", "to": {"place": "changshe", "dx": 16, "dy": -2}, "ms": 1200},
+      {"say": "huangfusong", "text": "\"적이 너무 많다… 우리는 장사의 작은 성에 갇히고 말았다.\"", "tip": "위에 있는 네모 점이 <b>병력</b>이에요. 황건의 <b>파재</b>는 6, 황보숭은 2."}
+    ]},
+    {"do": [
+      {"quiz": "포위당한 황보숭은 어떻게 이겼을까?", "opts": ["성문을 열고 정면으로 돌격했다", "바람 부는 밤, 풀숲에 불을 질렀다", "항복하라고 말로 설득했다"], "a": 1,
+       "explain": "황건은 풀을 엮어 진을 쳤고, 그날 밤 바람이 거셌어요. 황보숭은 횃불을 든 병사들을 내보내 불을 질렀어요."}
+    ]},
+    {"do": [
+      {"fire": {"tok": "r6"}, "as": "f1"},
+      {"say": "narr", "text": "바람을 탄 불길이 황건의 진을 집어삼켰어요! 그때 동쪽에서 또 한 부대가 달려옵니다."},
+      {"countdown": "r6", "from": 6, "to": 2, "step": 260},
+      {"spawn": "cc", "char": "caocao", "at": "chenliu", "pips": 2},
+      {"walk": "cc", "to": {"tok": "r6", "dx": 10, "dy": 10}, "ms": 1100},
+      {"bang": "cc"},
+      {"pips": "r6", "n": 0}, {"fall": "r6"},
+      {"wait": 500}, {"unfire": "f1"},
+      {"paint": "han", "near": "changshe", "r": 58, "zhou": ["yu"]},
+      {"pips": "hu", "n": 3}
+    ]},
+    {"do": [
+      {"cam": "changshe", "dx": 10, "w": 330, "wait": true},
+      {"say": "caocao", "text": "\"달아나는 적을 놓치지 마라!\"", "tip": "이 젊은 장수가 바로 <b>조조</b>. 훗날 위나라의 기초를 세우는 인물이 처음 등장하는 순간이에요."}
+    ]},
+    {"do": [
+      {"focus": null},
+      {"cam": [330, 215], "w": 400, "wait": true},
+      {"say": "narr", "text": "낙양 앞마당의 불길이 꺼졌어요. 막대를 보면 황건의 땅이 확 줄었죠? 남은 건 북쪽의 장각. 다음 이야기에서 황건은 무너지고, <em>동탁</em>이라는 괴물이 등장합니다."}
+    ]},
+    {"do": [{"quiz": "복습 1 · 황건적의 우두머리는 누구였나요?", "opts": ["동탁", "장각", "유비"], "a": 1, "explain": "장각은 \"푸른 하늘은 죽었다\"를 외치며 태평도 신도들과 일어났어요."}]},
+    {"do": [{"quiz": "복습 2 · 유비와 함께 싸운 두 사람은?", "opts": ["관우와 장비", "조조와 원소", "노식과 황보숭"], "a": 0, "explain": "관우·장비는 유비와 형제처럼 지낸 장수예요."}]},
+    {"do": [{"quiz": "복습 3 · 황건이 지도에서 크게 퍼질 수 있었던 이유는?", "opts": ["외국 군대가 도와서", "여러 곳에서 같은 날 동시에 일어나서", "황제가 허락해서"], "a": 1, "explain": "여덟 곳에서 한꺼번에 일어나서, 조정이 한 번에 막을 수 없었어요."}]},
+    {"do": [{"say": "narr", "text": "1화 끝! 이 지도는 카드뉴스 「삼국지 1화 · 하늘이 누렇게 물들던 해」의 이야기를 따라가요. 처음부터 다시 보려면 아래 버튼을 누르세요."}]}
+  ]
+}

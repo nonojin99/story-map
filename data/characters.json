@@ -1,0 +1,72 @@
+{
+ "sides": {
+  "han": {
+   "n": "조정",
+   "ring": "#9b2d20",
+   "land": "#e8cdb0"
+  },
+  "yellow": {
+   "n": "황건",
+   "ring": "#c98d0c",
+   "land": "#e9b52c"
+  },
+  "hero": {
+   "n": "의병",
+   "ring": "#3f7d4e",
+   "land": "#e8cdb0"
+  }
+ },
+ "chars": {
+  "zhangjiao": {
+   "n": "장각",
+   "img": "zhangjiao",
+   "side": "yellow"
+  },
+  "rebel": {
+   "n": "황건",
+   "img": "rebel",
+   "side": "yellow"
+  },
+  "hejin": {
+   "n": "하진",
+   "img": "hejin",
+   "side": "han",
+   "title": "대장군 (조정)"
+  },
+  "lushi": {
+   "n": "노식",
+   "ch": "盧",
+   "side": "han"
+  },
+  "huangfusong": {
+   "n": "황보숭",
+   "ch": "皇",
+   "side": "han"
+  },
+  "zhujun": {
+   "n": "주준",
+   "ch": "朱",
+   "side": "han"
+  },
+  "caocao": {
+   "n": "조조",
+   "img": "caocao",
+   "side": "han"
+  },
+  "liubei": {
+   "n": "유비",
+   "img": "liubei",
+   "side": "hero"
+  },
+  "guanyu": {
+   "n": "관우",
+   "img": "guanyu",
+   "side": "hero"
+  },
+  "zhangfei": {
+   "n": "장비",
+   "img": "zhangfei",
+   "side": "hero"
+  }
+ }
+}
