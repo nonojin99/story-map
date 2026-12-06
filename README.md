@@ -34,6 +34,8 @@ tools/build_geo.py       지도 생성 스크립트 (Natural Earth + 군 치소 
 | `paint` | `{"paint":"han","near":"changshe","r":58,"zhou":["yu"]}` | 땅 색 바꾸기 |
 | `quiz` | `{"quiz":"질문","opts":["…"],"a":1,"explain":"…"}` | 맞혀 보기 |
 | `par` | `{"par":[동작, 동작]}` | 동시에 실행 |
+| `side` | `{"side":"lb","v":"dong"}` | 말의 세력(테두리 색) 바꾸기 — 편을 옮길 때 |
+| `rename` | `{"rename":"cl","v":"헌제"}` | 말 이름표 바꾸기 |
 | 기타 | `wait` `bang` `focus` `pips` `countdown` `fall` `burst` `fire`/`unfire` `size` | |
 
 좌표는 장소 키(`"luoyang"`), `{"place":키,"dx","dy"}`, `{"tok":말id,"dx","dy"}`, `[x,y]` 중 하나.

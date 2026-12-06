@@ -76,14 +76,15 @@ function token({ id, char, at, pips = 0, size = 1, name }) {
   const [x, y] = pos(at); const T = { id, char, g, inner, x, y, size, scale: 1 };
   el('ellipse', { cx: 0, cy: 19, rx: 15, ry: 4.5, fill: 'rgba(30,20,10,.35)' }, inner);
   el('path', { d: 'M-11,12 L11,12 L9,19 L-9,19Z', fill: '#5b4a38' }, inner);
-  el('circle', { r: 17, fill: ring, stroke: '#fff', 'stroke-width': 1.5 }, inner);
+  const rc = el('circle', { r: 17, fill: ring, stroke: '#fff', 'stroke-width': 1.5 }, inner); T.ring = ring;
   if (c.img) { const cid = 'c' + (clipN++); const cp = el('clipPath', { id: cid }, inner); el('circle', { r: 14.5 }, cp);
     el('image', { href: IMG(c.img), x: -14.5, y: -14.5, width: 29, height: 29, 'clip-path': `url(#${cid})`, preserveAspectRatio: 'xMidYMid slice' }, inner); }
-  else { el('circle', { r: 14.5, fill: '#f3e9d6' }, inner); const t = el('text', { y: 6, 'text-anchor': 'middle', style: 'font:900 16px "Noto Serif KR",serif', fill: ring }, inner); t.textContent = c.ch; }
-  const nm = el('text', { class: 'nm', y: 31, stroke: ring }, inner); nm.textContent = name || c.n;
+  else { el('circle', { r: 14.5, fill: '#f3e9d6' }, inner); const t = el('text', { y: 6, 'text-anchor': 'middle', style: 'font:900 16px "Noto Serif KR",serif', fill: ring }, inner); t.textContent = c.ch; T.chT = t; }
+  const nm = el('text', { class: 'nm', y: 31, stroke: ring }, inner); nm.textContent = name || c.n; T.nm = nm;
+  T.setSide = f => { const r = CH.sides[f].ring; T.ring = r; rc.setAttribute('fill', r); nm.setAttribute('stroke', r); T.chT?.setAttribute('fill', r); T.setPips(T.n || 0); };
   T.pg = el('g', {}, inner);
   T.redraw = s => { T.scale = s; g.setAttribute('transform', `translate(${T.x},${T.y}) scale(${s * T.size})`); };
-  T.setPips = n => { T.pg.innerHTML = ''; const w = n * 7; for (let i = 0; i < n; i++) el('rect', { x: -w / 2 + i * 7, y: -27, width: 5.5, height: 5.5, rx: 1, fill: ring, stroke: '#fff', 'stroke-width': .8 }, T.pg); };
+  T.setPips = n => { T.n = n; T.pg.innerHTML = ''; const w = n * 7; for (let i = 0; i < n; i++) el('rect', { x: -w / 2 + i * 7, y: -27, width: 5.5, height: 5.5, rx: 1, fill: T.ring, stroke: '#fff', 'stroke-width': .8 }, T.pg); };
   T.setPips(pips); tokens.push(T); T.redraw(1.05 * vb.w / svg.getBoundingClientRect().width);
   inner.style.transform = 'scale(0)'; requestAnimationFrame(() => requestAnimationFrame(() => inner.style.transform = ''));
   return T;
@@ -147,6 +148,8 @@ async function run(a) {
   if (a.fire) { fires[a.as] = fire(pos(a.fire)); return; }
   if (a.unfire) { fires[a.unfire]?.remove(); return; }
   if (a.size) { const T = TK(a.size); T.size = a.v; T.redraw(T.scale); return; }
+  if (a.side) { TK(a.side).setSide(a.v); return; }
+  if (a.rename) { TK(a.rename).nm.textContent = a.v; return; }
   if (a.quiz) return ask(a.quiz, a.opts, a.a, a.explain);
   console.warn('알 수 없는 동작', a);
 }

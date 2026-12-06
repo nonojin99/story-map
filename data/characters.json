@@ -14,6 +14,16 @@
    "n": "의병",
    "ring": "#3f7d4e",
    "land": "#e8cdb0"
+  },
+  "dong": {
+   "n": "동탁",
+   "ring": "#4b3a63",
+   "land": "#b9a3c9"
+  },
+  "eunuch": {
+   "n": "환관",
+   "ring": "#56657f",
+   "land": "#e8cdb0"
   }
  },
  "chars": {
@@ -70,6 +80,50 @@
    "n": "장비",
    "img": "zhangfei",
    "side": "hero"
+  },
+  "dongzhuo": {
+   "n": "동탁",
+   "img": "dongzhuo",
+   "ch": "董",
+   "side": "dong"
+  },
+  "lubu": {
+   "n": "여포",
+   "img": "lubu",
+   "ch": "呂",
+   "side": "han"
+  },
+  "dingyuan": {
+   "n": "정원",
+   "img": "dingyuan",
+   "ch": "丁",
+   "side": "han"
+  },
+  "yuanshao": {
+   "n": "원소",
+   "img": "yuanshao",
+   "ch": "袁",
+   "side": "han"
+  },
+  "eunuch": {
+   "n": "환관",
+   "img": "eunuch",
+   "ch": "宦",
+   "side": "eunuch"
+  },
+  "shaodi": {
+   "n": "소제",
+   "img": "shaodi",
+   "ch": "辯",
+   "side": "han",
+   "title": "어린 황제"
+  },
+  "chenliu": {
+   "n": "진류왕",
+   "img": "chenliu",
+   "ch": "協",
+   "side": "han",
+   "title": "훗날 헌제"
   }
  }
 }
