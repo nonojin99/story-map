@@ -43,3 +43,15 @@ tools/build_geo.py       지도 생성 스크립트 (Natural Earth + 군 치소 
 ## 로컬 실행
 
 `fetch`를 쓰므로 파일을 직접 열면 안 되고 서버가 필요해요: `python -m http.server` → http://localhost:8000
+
+## 릴스 영상 만들기
+
+```
+node tools/reel.mjs sg-01        # → out/sg-01-reel.mp4 (1080×1920, 30fps) + out/sg-01-reel-cover.jpg
+```
+
+- 회차를 녹화 모드(`index.html?rec=1#sg-01`)로 열어 탭 없이 재생하고, 가상 시계로 한 프레임씩 찍어 MP4로 묶어요. 필요: Edge·python·ffmpeg.
+- 대본에서 `"reel": true`를 단 비트만 보여 주고, 나머지 비트는 화면 상태(말 위치·땅 색)만 맞춘 채 건너뛰어요. 표시가 하나도 없으면 전부 재생(`?rec=all`도 전부).
+- 대사는 글자 수에 맞춰 머물고, 퀴즈는 3초 세고 정답을 보여 줘요. 회차에 `"reelEnd": [작은 글, 제목, 아래 글]`이 있으면 마지막에 다음 화 카드를 띄워요.
+- 목소리 없이 자막(대사창)만 들어가요. 음악은 인스타 앱에서 얹는 걸 전제로 해요. `out/`은 git에 올리지 않아요.
+

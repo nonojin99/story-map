@@ -63,3 +63,8 @@ body{color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,sans-serif;-webkit
 #nextBtn:disabled{opacity:.35}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .err{padding:24px;color:#f3e9d6}
+/* 녹화 모드(?rec=1): 탭 버튼·진행 점 숨김 */
+body.rec .nextbar{display:none}
+/* 릴스 안전 영역: 아래 약 17%·오른쪽 끝은 인스타 캡션·버튼이 덮으므로 글을 그 위로 */
+body.rec .dlg{height:300px;padding-bottom:124px;padding-right:58px;overflow:hidden}
+body.rec .dlg.tall{height:auto;max-height:78%}

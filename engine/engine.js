@@ -8,6 +8,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const getJSON = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 
 let M, CH, EP;                       // 지도, 인물, 회차
+// 녹화 모드(?rec=1): 탭 없이 저절로 재생. "reel":true 비트만 보여 주고 나머지는 즉시 실행(FAST). ?rec=all 이면 전부.
+const REC = new URLSearchParams(location.search).get('rec'); let FAST = false;
 const cells = {}, cellXY = {}, cellState = {}, tokens = [], fires = {};
 let vb = { cx: 328, cy: 297, w: 660 }, camAnim = null, clipN = 0;
 let fxg, tkg;
@@ -123,14 +125,21 @@ function ask(q, opts, right, explain) {
     opts.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${i + 1}. ${o}`;
       b.onclick = () => { [...box.children].forEach((x, j) => { x.disabled = true; if (j === right) x.classList.add('ok'); }); if (i !== right) b.classList.add('no');
         $('tip').style.display = 'block'; $('tip').innerHTML = (i === right ? '<b>정답!</b> ' : '<b>아쉬워요.</b> ') + explain; res(i === right); };
-      box.appendChild(b); }); });
+      box.appendChild(b); });
+    if (REC) (async () => { for (let s = 3; s >= 1; s--) { $('tip').style.display = 'block'; $('tip').innerHTML = `<b>${s}</b> · 맞혀 보세요!`; await sleep(1000); } box.children[right].click(); })(); });
 }
-async function titleCard([n, h, p]) { $('tcN').textContent = n; $('tcH').textContent = h; $('tcP').textContent = p; $('tcard').classList.add('on'); await sleep(1500); $('tcard').classList.remove('on'); }
+async function titleCard([n, h, p], ms = 1500) { $('tcN').textContent = n; $('tcH').textContent = h; $('tcP').textContent = p; $('tcard').classList.add('on'); await sleep(ms); $('tcard').classList.remove('on'); }
 
 // ---------- 대본 실행 ----------
 async function run(a) {
   if (a.par) return Promise.all(a.par.map(run));
-  if (a.scene) { const [i, t, y] = a.scene; $('scn').textContent = `장면 ${i} / ${EP.scenes}`; $('stitle').textContent = t; $('syear').textContent = y; if (a.card) await titleCard(a.card); return; }
+  if (a.scene) { const [i, t, y] = a.scene; $('scn').textContent = `장면 ${i} / ${EP.scenes}`; $('stitle').textContent = t; $('syear').textContent = y; if (a.card && !FAST) await titleCard(a.card, REC ? 1100 : 1500); return; }
+  if (FAST) {                          // 녹화 모드에서 건너뛰는 비트: 상태만 맞추고 바로 넘어간다
+    if (a.say || a.quiz || a.bang || a.burst || a.wait) return;
+    if (a.cam) { const p = pos(a.cam); cancelAnimationFrame(camAnim); vb = { cx: p[0] + (a.dx || 0), cy: p[1] + (a.dy || 0), w: a.w || vb.w }; applyVB(); return; }
+    if (a.walk) { const T = TK(a.walk), p = pos(a.to); T.x = p[0]; T.y = p[1]; T.redraw(T.scale); return; }
+    if (a.countdown) { TK(a.countdown).setPips(a.to); return; }
+  }
   if (a.cam) { const p = pos(a.cam), pr = cam(p[0] + (a.dx || 0), p[1] + (a.dy || 0), a.w || vb.w); return a.wait ? pr : undefined; }
   if (a.wait) return sleep(a.wait);
   if (a.spawn) { const T = token({ id: a.spawn, char: a.char, at: a.at, pips: a.pips, size: a.size, name: a.name });
@@ -152,6 +161,23 @@ async function run(a) {
   if (a.rename) { TK(a.rename).nm.textContent = a.v; return; }
   if (a.quiz) return ask(a.quiz, a.opts, a.a, a.explain);
   console.warn('알 수 없는 동작', a);
+}
+
+async function recPlay() {
+  const keep = REC !== 'all' && EP.beats.some(b => b.reel) ? b => b.reel : () => true;
+  const [ep, sub] = EP.title.split(' · ');
+  say('narr', ''); await titleCard([`${EP.series} ${ep}`, sub || EP.title, '스토리 지도'], 2200);
+  for (const b of EP.beats) {
+    FAST = !keep(b);
+    try { for (const a of b.do) await run(a); } catch (e) { console.error(e); }
+    if (FAST) continue;
+    while (typing) await sleep(50);
+    const n = $('say').textContent.length + ($('tip').style.display === 'block' ? $('tip').textContent.length * .7 : 0);
+    await sleep(1200 + n * 55);
+  }
+  FAST = false;
+  if (EP.reelEnd) await titleCard(EP.reelEnd, 3000);
+  window.__done = true;
 }
 
 let i = -1, busy = false;
@@ -177,6 +203,7 @@ async function next() {
     $('scn').textContent = EP.series; $('stitle').textContent = EP.title;
     drawMap(); new ResizeObserver(applyVB).observe(svg); applyVB(); bar();
     EP.beats.forEach(() => $('prog').appendChild(document.createElement('i')));
+    if (REC) { document.body.classList.add('rec'); window.__recStart = recPlay; window.__recReady = true; return; }
     say('narr', EP.intro);
     $('nextBtn').disabled = false; $('nextBtn').onclick = next;
     document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') next(); });
