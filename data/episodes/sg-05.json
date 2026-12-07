@@ -1,0 +1,117 @@
+{
+  "id": "sg-05",
+  "series": "삼국지",
+  "title": "5화 · 불타는 낙양, 장안 천도",
+  "map": "han",
+  "bar": ["coal", "dong"],
+  "card": "카드뉴스 「삼국지 5화 · 불타는 낙양, 장안 천도」",
+  "intro": "연합군이 몰려오자 동탁은 놀라운 결정을 내립니다. 수도를 통째로 옮기는 것! 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "도읍을 옮겨라", "서기 190년"], "card": ["장면 1", "도읍을 옮겨라", "190년, 낙양 조정"]},
+      {"paint": "dong", "near": "luoyang", "r": 34},
+      {"paint": "coal", "near": "suanzao", "r": 34},
+      {"spawn": "ys", "char": "yuanshao", "at": {"place": "henei", "dx": 4, "dy": -10}, "pips": 4, "size": 0.8, "side": "coal"},
+      {"spawn": "cc", "char": "caocao", "at": {"place": "suanzao", "dx": 4, "dy": 4}, "pips": 2, "size": 0.8, "side": "coal"},
+      {"spawn": "ysh", "char": "yuanshu", "at": {"place": "luyang", "dx": 4, "dy": 8}, "pips": 3, "size": 0.8},
+      {"cam": "luoyang", "dx": 6, "w": 90, "wait": true},
+      {"spawn": "dz", "char": "dongzhuo", "at": {"place": "luoyang", "dx": -2, "dy": 2}, "pips": 6},
+      {"spawn": "xd", "char": "xiandi", "at": {"place": "luoyang", "dx": 14, "dy": -10}, "size": 0.8},
+      {"spawn": "lb", "char": "lubu", "at": {"place": "luoyang", "dx": 14, "dy": 12}, "size": 0.9, "side": "dong"},
+      {"focus": ["dz", "xd", "lb"]},
+      {"bang": "dz"},
+      {"say": "dongzhuo", "text": "\"도읍을 장안으로 옮긴다!\"", "tip": "<b>도읍</b> = 나라의 수도. <b>천도</b> = 수도를 옮김."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "반대한 대신 <em>양표</em>와 <em>황완</em>은 그날로 평민이 되어 쫓겨났어요.", "chip": "소설 장면", "tip": "역사에서도 둘은 천도 직전에 벼슬을 잃었어요."}
+    ]},
+    {"do": [
+      {"scene": [2, "불타는 수도", "190년"], "card": ["장면 2", "불타는 수도", "낙양에서 장안으로"]},
+      {"cam": "luoyang", "dx": -32, "dy": 4, "w": 120, "wait": true},
+      {"walk": "xd", "to": {"place": "changan", "dx": 4, "dy": -6}, "ms": 2000},
+      {"paint": "dong", "near": "changan", "r": 40},
+      {"fire": "luoyang", "as": "ly"},
+      {"say": "narr", "text": "동탁은 백성 수백만을 서쪽 장안으로 몰고 낙양에 불을 질렀어요.", "tip": "궁궐도 민가도 타서 이백 리 안에 남은 게 없었어요."}
+    ]},
+    {"do": [
+      {"bang": "lb"},
+      {"say": "narr", "text": "<em>여포</em>는 황제들의 무덤을 파헤쳐 보물을 실어 갔어요.", "tip": "소설만의 장면 같지만 『후한서』에도 적힌 일이에요."}
+    ]},
+    {"do": [
+      {"scene": [3, "홀로 쫓은 조조", "190년"], "card": ["장면 3", "홀로 쫓은 조조", "산조에서 형양으로"]},
+      {"focus": ["cc", "ys", "ysh"]},
+      {"cam": "suanzao", "dx": -8, "dy": 6, "w": 100, "wait": true},
+      {"bang": "cc"},
+      {"say": "caocao", "text": "\"지금 한 번 싸우면 천하가 정해진다!\""}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "하지만 제후들은 서로 눈치만 보며 움직이지 않았어요. 조조는 홀로 군사를 이끌고 나섰어요."}
+    ]},
+    {"do": [
+      {"quiz": "홀로 동탁군을 쫓던 조조는 어떻게 됐을까요?", "opts": ["동탁을 사로잡았다", "매복에 걸려 크게 졌다", "장안까지 쫓아갔다"], "a": 1,
+       "explain": "형양에서 동탁의 장수 서영이 숨어 기다리고 있었어요. 조조는 크게 졌어요."}
+    ]},
+    {"do": [
+      {"cam": "xingyang", "dx": 14, "dy": 4, "w": 80, "wait": true},
+      {"walk": "cc", "to": {"place": "xingyang", "dx": 16, "dy": 6}, "ms": 1100},
+      {"spawn": "xr", "char": "xurong", "at": {"place": "xingyang", "dx": 6, "dy": -8}, "pips": 4},
+      {"focus": ["cc", "xr"]},
+      {"bang": "cc"},
+      {"pips": "cc", "n": 1},
+      {"say": "narr", "text": "형양에서 <em>서영</em>의 매복에 걸렸어요. 화살이 어깨에 꽂히고 말도 쓰러졌어요.", "tip": "<b>매복</b> = 숨어 있다가 덮침. 역사에도 있는 일이에요."}
+    ]},
+    {"do": [
+      {"spawn": "ch", "char": "caohong", "at": {"place": "xingyang", "dx": 36, "dy": 14}, "size": 0.9, "side": "coal"},
+      {"walk": "ch", "to": {"place": "xingyang", "dx": 27, "dy": 12}, "ms": 600},
+      {"focus": ["cc", "ch"]},
+      {"say": "caohong", "text": "\"천하에 저는 없어도 되지만, 공은 없으면 안 됩니다.\"", "tip": "사촌 동생 <b>조홍</b>의 말. 역사책 조홍전에도 그대로 있어요."}
+    ]},
+    {"do": [
+      {"par": [
+        {"walk": "cc", "to": {"place": "suanzao", "dx": 4, "dy": 4}, "ms": 1500},
+        {"walk": "ch", "to": {"place": "suanzao", "dx": 14, "dy": 10}, "ms": 1700}
+      ]},
+      {"cam": "suanzao", "dx": -4, "w": 100},
+      {"say": "narr", "text": "조홍은 자기 말을 조조에게 내주고, 자신은 걸어서 조조를 지켰어요."}
+    ]},
+    {"do": [
+      {"scene": [4, "잠깐! 무엇이 먼저?", "역사 확인"], "card": ["잠깐!", "천도가 먼저?", "싸움이 먼저?"]},
+      {"focus": ["dz", "xd"]},
+      {"cam": "luoyang", "dx": -32, "dy": 4, "w": 120, "wait": true},
+      {"say": "narr", "text": "소설에선 호뢰관에서 밀린 뒤에 천도했어요. 역사에선 연합군이 모이자마자, 190년 봄 황제부터 장안에 보냈어요."}
+    ]},
+    {"do": [
+      {"walk": "dz", "to": {"place": "changan", "dx": -6, "dy": 6}, "ms": 2000},
+      {"walk": "lb", "to": {"place": "changan", "dx": 10, "dy": 10}, "ms": 2100},
+      {"say": "narr", "text": "동탁 자신은 양인 싸움에서 진 뒤, 191년에야 낙양을 떠났어요.", "tip": "소설은 영웅들의 활약 뒤로 천도를 옮겨 이야기를 이었어요."}
+    ]},
+    {"do": [
+      {"scene": [5, "연합의 끝", "190~191년"], "card": ["장면 5", "연합의 끝", "역사 속 산조"]},
+      {"focus": ["cc", "ys", "ysh", "ch"]},
+      {"cam": "suanzao", "dx": -6, "dy": 6, "w": 100, "wait": true},
+      {"say": "narr", "text": "산조의 제후들은 날마다 술잔치만 벌였어요. 꾸짖던 조조는 끝내 그곳을 떠났어요."}
+    ]},
+    {"do": [
+      {"par": [
+        {"walk": "cc", "to": {"place": "dongjun", "dx": 4, "dy": 6}, "ms": 1400},
+        {"walk": "ch", "to": {"place": "dongjun", "dx": 14, "dy": 12}, "ms": 1500}
+      ]},
+      {"burst": "suanzao", "color": "#c0392b"},
+      {"say": "narr", "text": "3화의 가짜 편지를 꾸민 <em>교모</em>는 연주자사 <em>유대</em>에게 죽었어요. 칼끝이 서로를 향했어요.", "tip": "<b>자사</b> = 한 주를 감독하는 관리."}
+    ]},
+    {"do": [
+      {"unfire": "ly"},
+      {"cam": "luoyang", "dx": 4, "dy": 6, "w": 90, "wait": true},
+      {"spawn": "sj", "char": "sunjian", "at": {"place": "yangren", "dx": 8, "dy": 14}, "pips": 4},
+      {"focus": ["sj"]},
+      {"walk": "sj", "to": {"place": "luoyang", "dx": 6, "dy": 4}, "ms": 1300},
+      {"burst": "luoyang", "color": "#e9c46a"},
+      {"paint": "sun", "near": "luoyang", "r": 12},
+      {"say": "narr", "text": "191년, 폐허가 된 낙양에 <em>손견</em>이 앞장서 들어섰어요. 그때 우물 위로 오색 기운이 피었어요.", "chip": "다음 화 예고"}
+    ]},
+    {"do": [{"focus": null}, {"cam": "luoyang", "dx": -10, "dy": 4, "w": 200}, {"quiz": "복습 1 · 동탁이 수도를 옮긴 곳은?", "opts": ["장안", "업", "장사"], "a": 0, "explain": "동탁은 낙양을 불태우고 서쪽 장안으로 수도를 옮겼어요."}]},
+    {"do": [{"quiz": "복습 2 · 형양에서 조조에게 말을 내준 사촌 동생은?", "opts": ["조홍", "조무", "조운"], "a": 0, "explain": "조홍이 \"천하에 저는 없어도 되지만 공은 없으면 안 됩니다\" 하며 말을 내줬어요."}]},
+    {"do": [{"quiz": "복습 3 · 역사에서 황제를 장안으로 먼저 보낸 때는?", "opts": ["연합군이 모이자마자", "호뢰관 싸움 뒤", "손견이 죽은 뒤"], "a": 0, "explain": "190년 봄, 연합군이 모이자마자 황제부터 장안으로 보냈어요."}]},
+    {"do": [{"say": "narr", "text": "5화 끝! 6화로 가려면 아래 버튼을, 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}
