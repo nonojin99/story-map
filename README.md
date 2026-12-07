@@ -29,13 +29,14 @@ tools/build_geo.py       지도 생성 스크립트 (Natural Earth + 군 치소 
 |---|---|---|
 | `scene` | `{"scene":[2,"조정의 반격","184년 3월"],"card":["장면 2","조정의 반격","184년 3월"]}` | 상단 제목 + 장면 카드 |
 | `cam` | `{"cam":"julu","dy":-10,"w":330,"wait":true}` | 카메라 이동 (w가 작을수록 확대) |
-| `spawn` | `{"spawn":"r0","char":"rebel","at":"linzi","pips":2,"claim":{"f":"yellow","r":54}}` | 말 등장 (claim: 주변 땅 칠하기) |
+| `spawn` | `{"spawn":"r0","char":"rebel","at":"linzi","pips":2,"claim":{"f":"yellow","r":54}}` | 말 등장 (claim: 주변 땅 칠하기, side: 이 회차에서의 세력) |
 | `walk` | `{"walk":"lu","to":{"place":"guangzong","dx":-12},"ms":1800}` | 말 이동 |
 | `say` | `{"say":"liubei","text":"…","tip":"…","chip":"소설 장면"}` | 대사 (`narr` = 해설) |
 | `paint` | `{"paint":"han","near":"changshe","r":58,"zhou":["yu"]}` | 땅 색 바꾸기 |
 | `quiz` | `{"quiz":"질문","opts":["…"],"a":1,"explain":"…"}` | 맞혀 보기 |
 | `par` | `{"par":[동작, 동작]}` | 동시에 실행 |
 | `side` | `{"side":"lb","v":"dong"}` | 말의 세력(테두리 색) 바꾸기 — 편을 옮길 때 |
+| `hide` | `{"hide":"cg"}` | 말 치우기(퇴장) |
 | `rename` | `{"rename":"cl","v":"헌제"}` | 말 이름표 바꾸기 |
 | 기타 | `wait` `bang` `focus` `pips` `countdown` `fall` `burst` `fire`/`unfire` `size` | |
 

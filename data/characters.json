@@ -24,6 +24,26 @@
    "n": "환관",
    "ring": "#56657f",
    "land": "#e8cdb0"
+  },
+  "coal": {
+   "n": "연합군",
+   "ring": "#2c5d86",
+   "land": "#b3c9db"
+  },
+  "sun": {
+   "n": "손견",
+   "ring": "#c0641f",
+   "land": "#ecc48f"
+  },
+  "gongsun": {
+   "n": "공손찬",
+   "ring": "#6b6f73",
+   "land": "#d3d2c8"
+  },
+  "jing": {
+   "n": "유표",
+   "ring": "#2e7c7a",
+   "land": "#a8d0cb"
   }
  },
  "chars": {
@@ -124,6 +144,123 @@
    "ch": "協",
    "side": "han",
    "title": "훗날 헌제"
+  },
+  "chengong": {
+   "n": "진궁",
+   "img": "chengong",
+   "ch": "陳",
+   "side": "han"
+  },
+  "caohong": {
+   "n": "조홍",
+   "img": "caohong",
+   "ch": "洪",
+   "side": "han"
+  },
+  "diaochan": {
+   "n": "초선",
+   "img": "diaochan",
+   "ch": "貂",
+   "side": "han"
+  },
+  "gongsunzan": {
+   "n": "공손찬",
+   "img": "gongsunzan",
+   "ch": "瓚",
+   "side": "gongsun"
+  },
+  "huaxiong": {
+   "n": "화웅",
+   "img": "huaxiong",
+   "ch": "華",
+   "side": "dong"
+  },
+  "jiaxu": {
+   "n": "가후",
+   "img": "jiaxu",
+   "ch": "賈",
+   "side": "dong"
+  },
+  "sunce": {
+   "n": "손책",
+   "img": "sunce",
+   "ch": "策",
+   "side": "sun"
+  },
+  "sunjian": {
+   "n": "손견",
+   "img": "sunjian",
+   "ch": "堅",
+   "side": "sun"
+  },
+  "wangyun": {
+   "n": "왕윤",
+   "img": "wangyun",
+   "ch": "王",
+   "side": "han"
+  },
+  "xiandi": {
+   "n": "헌제",
+   "img": "xiandi",
+   "ch": "協",
+   "side": "han"
+  },
+  "yuanshu": {
+   "n": "원술",
+   "img": "yuanshu",
+   "ch": "術",
+   "side": "coal"
+  },
+  "lijue": {
+   "n": "이각",
+   "img": "lijue",
+   "ch": "傕",
+   "side": "dong"
+  },
+  "guosi": {
+   "n": "곽사",
+   "img": "guosi",
+   "ch": "汜",
+   "side": "dong"
+  },
+  "wenchou": {
+   "n": "문추",
+   "img": "wenchou",
+   "ch": "醜",
+   "side": "coal"
+  },
+  "lisu": {
+   "n": "이숙",
+   "img": "lisu",
+   "ch": "肅",
+   "side": "dong"
+  },
+  "caiyong": {
+   "n": "채옹",
+   "img": "caiyong",
+   "ch": "蔡",
+   "side": "han"
+  },
+  "zhaoyun": {
+   "n": "조운",
+   "img": "zhaoyun",
+   "ch": "雲",
+   "side": "gongsun"
+  },
+  "liubiao": {
+   "n": "유표",
+   "ch": "表",
+   "side": "jing"
+  },
+  "huangzu": {
+   "n": "황조",
+   "ch": "祖",
+   "side": "jing"
+  },
+  "xurong": {
+   "n": "서영",
+   "ch": "徐",
+   "side": "dong"
   }
  }
 }

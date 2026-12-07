@@ -143,6 +143,7 @@ out["pt"] = {
  "anxi": xy(38.5, 115.2), "ye": xy(36.3, 114.4), "chengdu": xy(30.66, 104.06), "jincheng": xy(36.1, 103.6),
  "hedong": xy(35.1, 111.1), "bohai": xy(38.1, 117.0), "chenliu": xy(34.75, 114.4), "xian_yellow": xy(37.0, 115.0),
  "beimang": xy(34.86, 112.6), "zhongmou": xy(34.72, 113.97), "henei": xy(35.08, 113.4), "lintao": xy(34.5, 103.9),
+ "suanzao": xy(35.2, 114.3), "luyang": xy(33.74, 112.9), "hulao": xy(34.85, 113.23), "yangren": xy(34.17, 112.63), "xingyang": xy(34.79, 113.38), "changsha": xy(28.2, 112.97), "jieqiao": xy(36.98, 115.4), "xiangyang": xy(32.01, 112.13), "qua": xy(32.0, 119.57), "mei": xy(34.27, 107.75),
 }
 json.dump(out, open("geo.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("cmd", len(out["cmd"]), "zhou", len(out["zhou"]), "rivers", len(out["rivers"]), "bytes", len(json.dumps(out, ensure_ascii=False)))

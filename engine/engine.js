@@ -62,11 +62,13 @@ function paint(ids, f, origin) {
     cells[id].style.transitionDelay = d + 'ms'; cells[id].style.fill = col; });
   setTimeout(bar, 400);
 }
-function bar() {
-  const [a, b] = EP.bar, v = Object.values(cellState), p = Math.round(v.filter(x => x === a).length / v.length * 100);
-  const A = CH.sides[a], B = CH.sides[b];
-  $('b1').style.width = p + '%'; $('b1').style.background = A.land; $('b1').style.color = '#3a2600'; $('b1').textContent = p > 8 ? `${A.n} ${p}%` : '';
-  $('b2').style.background = B.land; $('b2').style.color = '#5a2116'; $('b2').textContent = `${B.n} ${100 - p}%`;
+function bar() {                     // 두 세력의 땅 비율. 둘 다 아닌 땅은 가운데 회색 칸
+  const [a, b] = EP.bar, v = Object.values(cellState), pc = f => Math.round(v.filter(x => x === f).length / v.length * 100);
+  const p = pc(a), q = b === 'han' ? 100 - p : pc(b), A = CH.sides[a], B = CH.sides[b];
+  const set = (id, w, side, txt, col) => { const e = $(id); e.style.width = w + '%'; e.style.padding = w ? '' : '0'; e.style.background = side ? side.land : ''; e.style.color = col; e.textContent = txt; };
+  set('b1', p, A, p > 8 ? `${A.n} ${p}%` : '', '#3a2600');
+  set('b3', 100 - p - q, null, '', '');
+  set('b2', q, B, q > 8 ? `${B.n} ${q}%` : '', '#3a2108');
 }
 
 // ---------- 장수 말 ----------
@@ -97,7 +99,7 @@ function walk(T, to, ms = 1400) {
     T.x = f[0] + (to[0] - f[0]) * e; T.y = f[1] + (to[1] - f[1]) * e - Math.abs(Math.sin(k * Math.PI * 6)) * 2.5; T.redraw(T.scale);
     if (k < 1) requestAnimationFrame(st); else { T.y = to[1]; T.redraw(T.scale); res(); } }; requestAnimationFrame(st); });
 }
-function focus(ids) { tokens.forEach(t => { t.g.style.transition = 'opacity .5s'; t.g.style.opacity = !ids || ids.includes(t.id) ? 1 : .28; }); }
+function focus(ids) { tokens.forEach(t => { if (t.hidden) return; t.g.style.transition = 'opacity .5s'; t.g.style.opacity = !ids || ids.includes(t.id) ? 1 : .28; }); }
 function bang(T) { const t = el('text', { class: 'bang', x: T.x, y: T.y - 24 * T.scale }, fxg); t.textContent = '!'; t.style.transformOrigin = `${T.x}px ${T.y}px`; setTimeout(() => t.remove(), 1800); }
 function burst(p, c = '#e9b52c') { el('circle', { cx: p[0], cy: p[1], r: 14, fill: 'none', stroke: c, 'stroke-width': 3, class: 'burst' }, fxg); }
 function fire(p) { const g = el('g', {}, fxg); for (let i = 0; i < 9; i++) { const x = p[0] + (Math.random() - .5) * 46, y = p[1] + (Math.random() - .5) * 30;
@@ -143,6 +145,7 @@ async function run(a) {
   if (a.cam) { const p = pos(a.cam), pr = cam(p[0] + (a.dx || 0), p[1] + (a.dy || 0), a.w || vb.w); return a.wait ? pr : undefined; }
   if (a.wait) return sleep(a.wait);
   if (a.spawn) { const T = token({ id: a.spawn, char: a.char, at: a.at, pips: a.pips, size: a.size, name: a.name });
+    if (a.side) T.setSide(a.side);
     if (a.claim) { burst([T.x, T.y]); paint(near([T.x, T.y], a.claim.r), a.claim.f, [T.x, T.y]); } return; }
   if (a.say) return say(a.say, a.text, { tip: a.tip, chip: a.chip });
   if (a.bang) return bang(TK(a.bang));
@@ -158,6 +161,7 @@ async function run(a) {
   if (a.unfire) { fires[a.unfire]?.remove(); return; }
   if (a.size) { const T = TK(a.size); T.size = a.v; T.redraw(T.scale); return; }
   if (a.side) { TK(a.side).setSide(a.v); return; }
+  if (a.hide) { const T = TK(a.hide); T.g.style.transition = 'opacity .5s'; T.g.style.opacity = 0; T.hidden = true; return; }
   if (a.rename) { TK(a.rename).nm.textContent = a.v; return; }
   if (a.quiz) return ask(a.quiz, a.opts, a.a, a.explain);
   console.warn('알 수 없는 동작', a);

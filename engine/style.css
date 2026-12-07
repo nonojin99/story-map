@@ -34,7 +34,8 @@ body{color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,sans-serif;-webkit
 body.rec .epbtn{display:none}
 .bar{margin-top:7px;height:16px;border-radius:3px;overflow:hidden;display:flex;background:#5b4a38;font-size:10.5px;font-weight:700;line-height:16px}
 .bar div{transition:width .9s ease;white-space:nowrap;overflow:hidden;padding:0 6px}
-.bar .b2{text-align:right;flex:1}
+.bar .b2{text-align:right;margin-left:auto}
+.bar .b3{background:#8a7b64}
 
 #stage{position:relative;flex:1;overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block}
