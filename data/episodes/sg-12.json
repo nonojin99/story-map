@@ -1,0 +1,130 @@
+{
+  "id": "sg-12",
+  "series": "삼국지",
+  "title": "12화 · 원문의 화살 한 발",
+  "map": "han",
+  "bar": ["lu", "zhong"],
+  "card": "카드뉴스 「삼국지 12화 · 원문의 화살 한 발」",
+  "intro": "소패의 유비를 원술의 대군이 노려요. 서주를 빼앗은 여포는 누구 편을 들까요? 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "소패의 위기", "서기 196년"], "card": ["장면 1", "소패의 위기", "196년, 소패"]},
+      {"paint": "xiliang", "near": "changan", "r": 50},
+      {"paint": "cao", "near": "xu", "r": 32},
+      {"paint": "cao", "near": "dongjun", "r": 28},
+      {"paint": "yuan", "near": "ye", "r": 40},
+      {"paint": "gongsun", "near": "ji", "r": 40},
+      {"paint": "lu", "near": "xiapi", "r": 26},
+      {"paint": "hero", "near": "xiaopei", "r": 8},
+      {"paint": "zhong", "near": "shouchun", "r": 34},
+      {"paint": "jing", "near": "xiangyang", "r": 44},
+      {"cam": "xiaopei", "dx": 6, "dy": 14, "w": 100, "wait": true},
+      {"spawn": "lb", "char": "liubei", "at": {"place": "xiaopei", "dx": -4, "dy": 4}, "pips": 2},
+      {"spawn": "gy", "char": "guanyu", "at": {"place": "xiaopei", "dx": -16, "dy": -4}, "size": 0.8},
+      {"spawn": "zf", "char": "zhangfei", "at": {"place": "xiaopei", "dx": 8, "dy": -6}, "size": 0.8},
+      {"spawn": "lbu", "char": "lubu", "at": {"place": "xiapi", "dx": 4, "dy": 4}, "pips": 4, "side": "lu"},
+      {"spawn": "jl", "char": "jiling", "at": {"place": "xiaopei", "dx": -6, "dy": 44}, "pips": 6},
+      {"walk": "jl", "to": {"place": "xiaopei", "dx": -6, "dy": 26}, "ms": 1300},
+      {"focus": ["lb", "jl", "gy", "zf"]},
+      {"say": "narr", "text": "원술의 장수 <em>기령</em>이 3만 군사로 소패의 유비를 쳤어요.", "tip": "<b>소패</b> = 서주 서쪽의 작은 성. 유비가 쫓겨 와 있던 곳."}
+    ]},
+    {"do": [
+      {"focus": ["lb", "lbu"]},
+      {"say": "narr", "text": "유비는 하필 여포에게 구원을 청했어요. 여포의 장수들은 \"이참에 유비를 없애자\"고 했어요."}
+    ]},
+    {"do": [
+      {"scene": [2, "여포의 술자리", "196년"], "card": ["장면 2", "여포의 술자리", "원문 앞 진영"]},
+      {"walk": "lbu", "to": {"place": "xiaopei", "dx": 10, "dy": 14}, "ms": 1400},
+      {"focus": ["lbu", "lb", "jl"]},
+      {"say": "lubu", "text": "\"유비가 무너지면 다음은 내 차례다.\"", "tip": "원술이 유비를 삼키면 여포를 에워쌀 수 있었어요."}
+    ]},
+    {"do": [
+      {"bang": "lbu"},
+      {"say": "lubu", "text": "\"나는 싸움 말리기를 좋아하오.\"", "tip": "유비와 기령을 한자리에 불러 한 말. 역사에도 있어요."}
+    ]},
+    {"do": [
+      {"quiz": "여포는 어떻게 싸움을 말렸을까요?", "opts": ["화살 한 발로 내기를 했다", "유비를 쫓아냈다", "원술에게 땅을 줬다"], "a": 0,
+       "explain": "진영 문에 극을 세워 두고, 화살이 맞으면 싸움을 그만두자고 했어요."}
+    ]},
+    {"do": [
+      {"say": "lubu", "text": "\"화살이 곁날에 맞으면 군사를 물리시오.\"", "tip": "<b>극</b> = 창에 작은 곁날이 달린 무기. 진영 문(<b>원문</b>)에 세웠어요."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "소설 속 유비는 속으로 빌었어요. \"제발 맞혀 다오.\"", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"scene": [3, "단 한 발", "196년"], "card": ["장면 3", "단 한 발", "원문의 화살"]},
+      {"burst": {"place": "xiaopei", "dx": -2, "dy": 26}, "color": "#e9c46a"},
+      {"bang": "lbu"},
+      {"say": "narr", "text": "화살은 극의 작은 곁날에 정확히 꽂혔어요. \"장군은 하늘이 내린 위엄이오!\""}
+    ]},
+    {"do": [
+      {"walk": "jl", "to": {"place": "shouchun", "dx": -4, "dy": -12}, "ms": 1800},
+      {"walk": "lbu", "to": {"place": "xiapi", "dx": 4, "dy": 4}, "ms": 1400},
+      {"say": "narr", "text": "이튿날 양쪽은 군사를 거뒀어요. 화살 한 발이 싸움 하나를 끝냈어요."}
+    ]},
+    {"do": [
+      {"scene": [4, "잠깐! 150보?", "역사 확인"], "card": ["잠깐!", "정말", "150보였을까?"]},
+      {"focus": ["lbu"]},
+      {"say": "narr", "text": "소설은 원문 밖 <em>150보</em>라고 했어요. 한나라 자로 약 200m예요.", "tip": "<b>보</b> = 걸음으로 잰 거리 단위."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "역사책엔 거리가 없어요. 그래도 작은 곁날을 한 발에 맞힌 건 같아요.", "tip": "정사 『삼국지』 여포전의 기록이에요."}
+    ]},
+    {"do": [
+      {"scene": [5, "도로 데려온 신부", "197년"], "card": ["장면 5", "도로 데려온 신부", "여포와 원술"]},
+      {"cam": "xiapi", "dx": -10, "dy": 20, "w": 120, "wait": true},
+      {"spawn": "ysh", "char": "yuanshu", "at": {"place": "shouchun", "dx": 2, "dy": 4}, "pips": 5, "side": "zhong"},
+      {"focus": ["ysh", "lbu"]},
+      {"say": "narr", "text": "<em>원술</em>은 여포의 딸을 며느리로 달라고 했어요. 딸은 혼례 길을 떠났어요."}
+    ]},
+    {"do": [
+      {"spawn": "cgu", "char": "chengui", "at": {"place": "xiapi", "dx": 16, "dy": 12}, "size": 0.8},
+      {"focus": ["lbu", "cgu"]},
+      {"bang": "cgu"},
+      {"say": "narr", "text": "<em>진규</em>가 말리자, 여포는 급히 사람을 보내 딸을 도로 데려왔어요.", "tip": "<b>진규</b> = 서주의 이름난 집안 어른."}
+    ]},
+    {"do": [
+      {"scene": [6, "스스로 황제가 되다", "197년"], "card": ["장면 6", "스스로 황제가 되다", "197년, 수춘"]},
+      {"hide": "cgu"},
+      {"cam": "shouchun", "dx": 0, "dy": 0, "w": 100, "wait": true},
+      {"focus": ["ysh"]},
+      {"burst": "shouchun", "color": "#e9c46a"},
+      {"bang": "ysh"},
+      {"pips": "ysh", "n": 6},
+      {"say": "narr", "text": "197년, 원술은 수춘에서 스스로 황제가 되었어요. 나라 이름은 <em>중(仲)</em>.", "tip": "진짜 황제는 허도에 있었어요."}
+    ]},
+    {"do": [
+      {"scene": [7, "무너지는 황제", "197년"], "card": ["장면 7", "무너지는 황제", "원술의 패배"]},
+      {"cam": "shouchun", "dx": -6, "dy": -20, "w": 160, "wait": true},
+      {"spawn": "cc", "char": "caocao", "at": {"place": "xu", "dx": 4, "dy": 4}, "pips": 5, "side": "cao"},
+      {"focus": ["ysh", "lbu", "cc"]},
+      {"walk": "ysh", "to": {"place": "shouchun", "dx": 6, "dy": -24}, "ms": 1100},
+      {"bang": "lbu"},
+      {"pips": "ysh", "n": 3},
+      {"walk": "ysh", "to": {"place": "shouchun", "dx": 2, "dy": 4}, "ms": 900},
+      {"say": "narr", "text": "원술의 대군은 여포에게 크게 깨졌어요.", "tip": "소설에선 일곱 갈래로 쳐들어간 대군이 깨졌어요."}
+    ]},
+    {"do": [
+      {"walk": "cc", "to": {"place": "shouchun", "dx": -22, "dy": -10}, "ms": 1400},
+      {"bang": "cc"},
+      {"pips": "ysh", "n": 2},
+      {"walk": "ysh", "to": {"place": "shouchun", "dx": 6, "dy": 16}, "ms": 900},
+      {"say": "narr", "text": "가을엔 조조에게도 져서, 원술은 회수 남쪽으로 달아났어요.", "tip": "<b>회수</b> = 황하와 장강 사이를 흐르는 큰 강."}
+    ]},
+    {"do": [
+      {"cam": "xiaopei", "dx": -20, "dy": 8, "w": 140, "wait": true},
+      {"walk": "cc", "to": {"place": "xu", "dx": 8, "dy": 0}, "ms": 900},
+      {"walk": "lb", "to": {"place": "xu", "dx": 20, "dy": -4}, "ms": 1600},
+      {"walk": "gy", "to": {"place": "xu", "dx": 24, "dy": 8}, "ms": 1700},
+      {"walk": "zf", "to": {"place": "xu", "dx": 32, "dy": -6}, "ms": 1700},
+      {"paint": "lu", "near": "xiaopei", "r": 8},
+      {"focus": ["lb", "cc"]},
+      {"say": "narr", "text": "여포에게 또 쫓긴 유비는 조조와 손을 잡았어요. 198년 겨울, 두 군대가 여포의 하비성을 에워쌉니다.", "chip": "다음 화 예고"}
+    ]},
+    {"do": [{"focus": null}, {"cam": "xiaopei", "dx": -20, "dy": 20, "w": 200}, {"quiz": "복습 1 · 여포가 화살로 맞힌 것은?", "opts": ["극의 작은 곁날", "기령의 투구", "진영의 깃발"], "a": 0, "explain": "진영 문에 세운 극의 작은 곁날을 한 발에 맞혔어요."}]},
+    {"do": [{"quiz": "복습 2 · 197년 수춘에서 스스로 황제가 된 사람은?", "opts": ["원술", "원소", "여포"], "a": 0, "explain": "원술이 나라 이름을 '중'이라 하고 황제를 칭했어요."}]},
+    {"do": [{"quiz": "복습 3 · 여포가 원술에게 보냈다가 도로 데려온 사람은?", "opts": ["딸", "아들", "진궁"], "a": 0, "explain": "진규가 말리자 혼례 길에 오른 딸을 도로 데려왔어요."}]},
+    {"do": [{"say": "narr", "text": "12화 끝! 13화로 가려면 아래 버튼을, 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}

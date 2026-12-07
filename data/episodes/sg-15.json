@@ -1,0 +1,132 @@
+{
+  "id": "sg-15",
+  "series": "삼국지",
+  "title": "15화 · 꿀물 한 그릇",
+  "map": "han",
+  "bar": ["cao", "yuan"],
+  "card": "카드뉴스 「삼국지 15화 · 꿀물 한 그릇」",
+  "intro": "스스로 황제가 됐던 원술. 이제 그에게 남은 건 무엇일까요? 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "막힌 길", "서기 199년"], "card": ["장면 1", "막힌 길", "199년 여름"]},
+      {"paint": "xiliang", "near": "changan", "r": 40},
+      {"paint": "cao", "near": "xu", "r": 40},
+      {"paint": "cao", "near": "dongjun", "r": 30},
+      {"paint": "cao", "near": "xiapi", "r": 30},
+      {"paint": "yuan", "near": "ye", "r": 44},
+      {"paint": "yuan", "near": "ji", "r": 40},
+      {"paint": "zhong", "near": "shouchun", "r": 22},
+      {"paint": "jing", "near": "xiangyang", "r": 44},
+      {"cam": "xiapi", "dx": -14, "dy": 20, "w": 120, "wait": true},
+      {"spawn": "ysh", "char": "yuanshu", "at": {"place": "shouchun", "dx": 2, "dy": 4}, "pips": 3, "side": "zhong"},
+      {"spawn": "lb", "char": "liubei", "at": {"place": "xiapi", "dx": -18, "dy": 4}, "pips": 3},
+      {"spawn": "gy", "char": "guanyu", "at": {"place": "xiapi", "dx": -30, "dy": -4}, "size": 0.8},
+      {"spawn": "zf", "char": "zhangfei", "at": {"place": "xiapi", "dx": -28, "dy": 12}, "size": 0.8},
+      {"walk": "ysh", "to": {"place": "xiapi", "dx": -14, "dy": 26}, "ms": 1500},
+      {"focus": ["ysh", "lb"]},
+      {"say": "narr", "text": "<em>원술</em>은 북쪽 원소에게 가려 했어요. 황제 칭호까지 원소에게 넘기려던 길이었어요."}
+    ]},
+    {"do": [
+      {"walk": "lb", "to": {"place": "xiapi", "dx": -16, "dy": 14}, "ms": 500},
+      {"bang": "lb"},
+      {"pips": "ysh", "n": 1},
+      {"walk": "ysh", "to": {"place": "shouchun", "dx": 4, "dy": -4}, "ms": 1300},
+      {"say": "narr", "text": "그 길을 <em>유비</em>가 막아섰어요. 원술은 다시 남쪽으로 발길을 돌렸어요.", "tip": "소설에선 유비가 원술 군을 크게 깨뜨렸어요."}
+    ]},
+    {"do": [
+      {"scene": [2, "텅 빈 곳간", "199년"], "card": ["장면 2", "텅 빈 곳간", "원술의 마지막 길"]},
+      {"cam": "shouchun", "dx": 0, "dy": 4, "w": 90, "wait": true},
+      {"focus": ["ysh"]},
+      {"say": "narr", "text": "쌓아 둔 곡식도 없고, 옛 부하 장수들마저 문을 닫았어요. 남은 건 보리 부스러기 서른 곡뿐이었어요.", "tip": "<b>곡(斛)</b> = 곡식의 양을 재는 단위."}
+    ]},
+    {"do": [
+      {"quiz": "목마른 원술은 마지막으로 무엇을 찾았을까요?", "opts": ["꿀물 한 그릇", "옥새", "말 한 필"], "a": 0,
+       "explain": "더운 여름, 원술은 부엌에 꿀물을 찾았어요."}
+    ]},
+    {"do": [
+      {"walk": "ysh", "to": {"place": "jiangting", "dx": 0, "dy": 4}, "ms": 1300},
+      {"say": "yuanshu", "text": "\"꿀물이라도 한 그릇 다오.\""}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "요리사가 대답했어요. \"핏물뿐인데 꿀물이 어디 있습니까.\"", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"bang": "ysh"},
+      {"say": "yuanshu", "text": "\"원술이 어쩌다 이 지경이 되었단 말인가!\""}
+    ]},
+    {"do": [
+      {"fall": "ysh"},
+      {"paint": "han", "near": "shouchun", "r": 22},
+      {"say": "narr", "text": "크게 외친 원술은 그대로 쓰러져 숨을 거뒀어요. 수춘에서 여든 리, <em>강정</em>이라는 곳이었어요."}
+    ]},
+    {"do": [
+      {"scene": [3, "잠깐! 꿀물 이야기", "역사 확인"], "card": ["잠깐!", "원술은 꿀물을", "찾다 죽었나?"]},
+      {"say": "narr", "text": "정사 본문은 \"병이 나 길에서 죽었다\"뿐이에요."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "꿀물 이야기는 배송지 주석에 실린 『오서』에 나와요. 소설이 지어낸 건 아니에요.", "tip": "<b>오서</b> = 오나라 역사를 적은 옛 책."}
+    ]},
+    {"do": [
+      {"scene": [4, "다시 서주를 쥐다", "199년"], "card": ["장면 4", "다시 서주를 쥐다", "하비성"]},
+      {"hide": "ysh"},
+      {"cam": "xiapi", "dx": -8, "dy": 4, "w": 90, "wait": true},
+      {"spawn": "cz", "char": "chezhou", "at": {"place": "xiapi", "dx": 6, "dy": 2}, "size": 0.9},
+      {"walk": "gy", "to": {"place": "xiapi", "dx": -6, "dy": 6}, "ms": 900},
+      {"focus": ["gy", "cz", "lb"]},
+      {"bang": "gy"},
+      {"fall": "cz"},
+      {"say": "narr", "text": "유비는 조조가 둔 서주자사 <em>차주</em>를 없앴어요.", "tip": "소설에선 관우가 베었고, 역사에선 유비가 죽였어요."}
+    ]},
+    {"do": [
+      {"hide": "cz"},
+      {"paint": "hero", "near": "xiapi", "r": 26},
+      {"walk": "lb", "to": {"place": "xiaopei", "dx": 0, "dy": 6}, "ms": 1100},
+      {"walk": "zf", "to": {"place": "xiaopei", "dx": 12, "dy": 16}, "ms": 1100},
+      {"walk": "gy", "to": {"place": "xiapi", "dx": 2, "dy": 4}, "ms": 600},
+      {"say": "narr", "text": "유비는 다시 서주를 쥐었어요. 관우는 하비성을 지켰어요.", "tip": "땅이 유비의 초록색으로 바뀌었어요."}
+    ]},
+    {"do": [
+      {"scene": [5, "들통난 모의", "200년 봄"], "card": ["장면 5", "들통난 모의", "200년, 허도"]},
+      {"cam": "xu", "dx": 4, "dy": 6, "w": 80, "wait": true},
+      {"spawn": "cc", "char": "caocao", "at": {"place": "xu", "dx": 8, "dy": -6}, "pips": 6, "side": "cao"},
+      {"spawn": "xd", "char": "xiandi", "at": {"place": "xu", "dx": -4, "dy": 4}, "size": 0.9},
+      {"spawn": "dc", "char": "dongcheng", "at": {"place": "xu", "dx": -10, "dy": 18}, "size": 0.9},
+      {"focus": ["cc", "dc"]},
+      {"bang": "cc"},
+      {"say": "narr", "text": "200년 봄, 옷띠 밀서의 모의가 조조에게 들통났어요.", "tip": "소설에선 동승의 하인이 밀고했어요."}
+    ]},
+    {"do": [
+      {"fall": "dc"},
+      {"focus": ["xd", "dc"]},
+      {"say": "narr", "text": "동승 일가가 죽임을 당했고, 아이를 가진 <em>동귀인</em>도 끌려 나갔어요.", "tip": "<b>동귀인</b> = 동승의 딸, 황제의 아내 가운데 한 사람."}
+    ]},
+    {"do": [
+      {"scene": [6, "다시 떠도는 유비", "200년"], "card": ["장면 6", "다시 떠도는 유비", "200년, 서주"]},
+      {"hide": "dc"},
+      {"cam": "xiaopei", "dx": -20, "dy": -20, "w": 170, "wait": true},
+      {"spawn": "ys", "char": "yuanshao", "at": {"place": "ye", "dx": 2, "dy": 4}, "pips": 6, "side": "yuan"},
+      {"focus": ["cc", "lb", "ys"]},
+      {"walk": "cc", "to": {"place": "xiaopei", "dx": -14, "dy": 0}, "ms": 1600},
+      {"bang": "cc"},
+      {"say": "narr", "text": "조조가 몸소 쳐들어오자, 유비는 북쪽 <em>원소</em>에게 달아났어요."}
+    ]},
+    {"do": [
+      {"walk": "lb", "to": {"place": "ye", "dx": 16, "dy": 8}, "ms": 1800},
+      {"hide": "zf"},
+      {"paint": "cao", "near": "xiaopei", "r": 12},
+      {"paint": "cao", "near": "tan", "r": 14},
+      {"pips": "lb", "n": 1},
+      {"say": "narr", "text": "처자식도 서주도 또 잃었어요. 하비성에는 <em>관우</em>가 남아 있었어요.", "tip": "장비도 싸움 중에 흩어졌어요."}
+    ]},
+    {"do": [
+      {"cam": "xiapi", "dx": -6, "dy": 0, "w": 90, "wait": true},
+      {"walk": "cc", "to": {"place": "xiapi", "dx": -22, "dy": -6}, "ms": 1200},
+      {"focus": ["gy", "cc"]},
+      {"say": "narr", "text": "유비의 두 부인을 지키던 관우가 흙산에 갇혔어요. 그때 옛 적장이 홀로 산을 올라왔어요.", "chip": "다음 화 예고"}
+    ]},
+    {"do": [{"focus": null}, {"cam": "xu", "dx": 30, "dy": -10, "w": 260}, {"quiz": "복습 1 · 원술이 마지막에 찾은 것은?", "opts": ["꿀물 한 그릇", "옥새", "말 한 필"], "a": 0, "explain": "\"꿀물이라도 한 그릇 다오.\" 하지만 꿀물은 없었어요."}]},
+    {"do": [{"quiz": "복습 2 · 정사 본문에 적힌 원술의 죽음은?", "opts": ["병이 나 길에서 죽었다", "꿀물을 찾다 죽었다", "싸우다 죽었다"], "a": 0, "explain": "꿀물 이야기는 주석 속 『오서』에 나와요."}]},
+    {"do": [{"quiz": "복습 3 · 조조에게 쫓긴 유비가 몸을 맡긴 사람은?", "opts": ["원소", "원술", "유표"], "a": 0, "explain": "유비는 북쪽의 원소에게 달아났어요."}]},
+    {"do": [{"say": "narr", "text": "15화 끝! 지금까지 나온 마지막 화예요. 16화는 카드뉴스가 나오면 이어져요. 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}

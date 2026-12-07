@@ -1,0 +1,145 @@
+{
+  "id": "sg-11",
+  "series": "삼국지",
+  "title": "11화 · 서주를 세 번 사양하다",
+  "map": "han",
+  "bar": ["cao", "xu"],
+  "card": "카드뉴스 「삼국지 11화 · 서주를 세 번 사양하다」",
+  "intro": "시간을 3년 되돌려 193년으로 가요. 주겠다는 땅을 유비는 왜 마다했을까요? 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "비 내리던 밤", "서기 193년"], "card": ["장면 1", "비 내리던 밤", "193년, 서주"]},
+      {"paint": "dong", "near": "changan", "r": 50},
+      {"paint": "cao", "near": "dongjun", "r": 30},
+      {"paint": "yuan", "near": "ye", "r": 40},
+      {"paint": "gongsun", "near": "ji", "r": 40},
+      {"paint": "xu", "near": "tan", "r": 30},
+      {"paint": "zhong", "near": "shouchun", "r": 28},
+      {"paint": "jing", "near": "xiangyang", "r": 44},
+      {"cam": "xiaopei", "dx": -8, "dy": -6, "w": 140, "wait": true},
+      {"spawn": "cc", "char": "caocao", "at": {"place": "dongjun", "dx": -2, "dy": 8}, "pips": 4, "side": "cao"},
+      {"spawn": "tq", "char": "taoqian", "at": {"place": "tan", "dx": 4, "dy": 6}, "pips": 3},
+      {"focus": ["cc", "tq"]},
+      {"say": "narr", "text": "193년, 조조의 아버지가 <em>도겸</em>의 군사에게 죽었어요.", "tip": "소설에선 호위로 붙은 장개가 재물에 눈이 멀어 일가를 해쳤어요."}
+    ]},
+    {"do": [
+      {"scene": [2, "흰 깃발의 복수전", "193~194년"], "card": ["장면 2", "흰 깃발의 복수전", "조조, 서주로"]},
+      {"bang": "cc"},
+      {"pips": "cc", "n": 6},
+      {"walk": "cc", "to": {"place": "tan", "dx": -24, "dy": 2}, "ms": 1800},
+      {"paint": "cao", "near": {"place": "tan", "dx": -24, "dy": 0}, "r": 12},
+      {"say": "narr", "text": "조조는 대군을 몰아 서주로 쳐들어갔어요. 지나는 곳마다 많은 백성이 죽었어요.", "tip": "소설 속 조조군은 상복 빛 <b>흰 깃발</b>을 앞세웠어요."}
+    ]},
+    {"do": [
+      {"scene": [3, "달려온 유비", "194년"], "card": ["장면 3", "달려온 유비", "서주를 도우러"]},
+      {"cam": "tan", "dx": -10, "dy": -6, "w": 100},
+      {"spawn": "lb", "char": "liubei", "at": {"place": "xiaopei", "dx": -6, "dy": -34}, "pips": 1},
+      {"spawn": "gy", "char": "guanyu", "at": {"place": "xiaopei", "dx": -18, "dy": -28}, "size": 0.8},
+      {"spawn": "zf", "char": "zhangfei", "at": {"place": "xiaopei", "dx": 6, "dy": -28}, "size": 0.8},
+      {"par": [
+        {"walk": "lb", "to": {"place": "tan", "dx": -4, "dy": -10}, "ms": 1500},
+        {"walk": "gy", "to": {"place": "tan", "dx": -14, "dy": -18}, "ms": 1500},
+        {"walk": "zf", "to": {"place": "tan", "dx": 8, "dy": -18}, "ms": 1500}
+      ]},
+      {"focus": ["lb", "gy", "zf", "tq"]},
+      {"pips": "lb", "n": 3},
+      {"say": "narr", "text": "도겸이 도움을 청하자 <em>유비</em>가 서주로 달려왔어요.", "tip": "본래 군사는 천여 명. 도겸은 4천을 더 붙여 주었어요."}
+    ]},
+    {"do": [
+      {"bang": "tq"},
+      {"say": "taoqian", "text": "\"서주를 맡아 주시오.\"", "chip": "소설 장면", "tip": "<b>서주</b> = 동쪽 바닷가 쪽의 넓은 주(州)."}
+    ]},
+    {"do": [
+      {"bang": "lb"},
+      {"say": "liubei", "text": "\"제가 땅을 삼키러 온 줄 아십니까?\"", "chip": "소설 장면", "tip": "유비는 고개를 저었어요. 잔치에서 또 내밀어도 받지 않았어요."}
+    ]},
+    {"do": [
+      {"quiz": "그때 조조가 갑자기 서주에서 물러났어요. 왜일까요?", "opts": ["여포가 조조의 연주를 빼앗아서", "도겸이 항복해서", "겨울이 와서"], "a": 0,
+       "explain": "조조가 비운 연주를 여포가 빼앗았어요. 조조는 서둘러 돌아가야 했어요."}
+    ]},
+    {"do": [
+      {"scene": [4, "복양의 불길", "194년"], "card": ["장면 4", "복양의 불길", "그 무렵, 연주"]},
+      {"cam": "puyang", "dx": 0, "dy": 6, "w": 100, "wait": true},
+      {"spawn": "lbu", "char": "lubu", "at": {"place": "puyang", "dx": 2, "dy": 6}, "pips": 4, "side": "lu"},
+      {"spawn": "cg", "char": "chengong", "at": {"place": "puyang", "dx": 14, "dy": -6}, "size": 0.8, "side": "lu"},
+      {"paint": "lu", "near": "puyang", "r": 22},
+      {"walk": "cc", "to": {"place": "puyang", "dx": 18, "dy": 14}, "ms": 1500},
+      {"focus": ["cc", "lbu", "cg"]},
+      {"say": "narr", "text": "조조가 비운 연주를 <em>여포</em>가 빼앗았어요. 조조는 복양을 되찾으러 달려갔어요.", "tip": "3화에서 조조를 떠난 <b>진궁</b>이 여포를 끌어들였어요."}
+    ]},
+    {"do": [
+      {"fire": "puyang", "as": "py"},
+      {"walk": "cc", "to": {"place": "puyang", "dx": 10, "dy": 12}, "ms": 600},
+      {"bang": "lbu"},
+      {"say": "lubu", "text": "\"조조는 어디 있느냐?\"", "tip": "불길 속에서 조조가 여포의 기병에게 붙잡혔어요."}
+    ]},
+    {"do": [
+      {"say": "caocao", "text": "\"저기 누런 말 탄 자요.\"", "tip": "조조를 못 알아본 기병은 엉뚱한 사람을 쫓아갔어요."}
+    ]},
+    {"do": [
+      {"unfire": "py"},
+      {"walk": "cc", "to": {"place": "puyang", "dx": 26, "dy": 20}, "ms": 900},
+      {"say": "narr", "text": "조조는 이 한마디로 빠져나갔어요. 연주를 두고 둘의 싸움은 해를 넘겼어요."}
+    ]},
+    {"do": [
+      {"scene": [5, "도겸의 유언", "194년"], "card": ["장면 5", "도겸의 유언", "역사 속 서주"]},
+      {"cam": "tan", "dx": -6, "dy": -4, "w": 90, "wait": true},
+      {"spawn": "mz", "char": "mizhu", "at": {"place": "tan", "dx": 16, "dy": 10}, "size": 0.8},
+      {"focus": ["tq", "mz", "lb"]},
+      {"say": "taoqian", "text": "\"유비가 아니면 서주는 편안할 수 없다.\"", "tip": "194년, 병이 깊어진 도겸이 <b>미축</b>에게 남긴 말이에요."}
+    ]},
+    {"do": [
+      {"hide": "tq"},
+      {"paint": "hero", "near": "tan", "r": 30},
+      {"pips": "lb", "n": 4},
+      {"say": "narr", "text": "도겸이 세상을 떠나자 유비가 서주를 맡았어요.", "tip": "땅이 유비의 초록색으로 바뀌었어요."}
+    ]},
+    {"do": [
+      {"scene": [6, "잠깐! '세 번'의 진실", "역사 확인"], "card": ["잠깐!", "서주를 넘긴", "'세 번'의 진실"]},
+      {"say": "narr", "text": "소설에선 도겸이 살아서 두 번, 죽으며 한 번 서주를 내밀었어요. <em>세 번</em>은 소설의 숫자예요."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "역사엔 죽으며 남긴 한마디뿐이에요. 그래도 유비는 처음엔 사양했고, 미축·진등·공융이 거듭 권해 받았어요."}
+    ]},
+    {"do": [
+      {"scene": [7, "술 취한 밤", "196년"], "card": ["장면 7", "술 취한 밤", "196년, 하비"]},
+      {"hide": "mz"},
+      {"cam": "xiaopei", "dx": 10, "dy": 6, "w": 110, "wait": true},
+      {"walk": "lbu", "to": {"place": "xiaopei", "dx": -4, "dy": 6}, "ms": 1600},
+      {"hide": "cg"},
+      {"paint": "cao", "near": "puyang", "r": 22},
+      {"focus": ["lbu", "lb"]},
+      {"say": "narr", "text": "조조에게 연주를 내준 여포가 유비를 찾아왔어요. 유비는 그를 손님으로 받아 주었어요."}
+    ]},
+    {"do": [
+      {"spawn": "ysh", "char": "yuanshu", "at": {"place": "xiapi", "dx": -10, "dy": 34}, "pips": 5, "side": "zhong"},
+      {"walk": "lb", "to": {"place": "xiapi", "dx": -6, "dy": 20}, "ms": 1100},
+      {"walk": "gy", "to": {"place": "xiapi", "dx": 6, "dy": 22}, "ms": 1100},
+      {"walk": "zf", "to": {"place": "xiapi", "dx": 2, "dy": 4}, "ms": 900},
+      {"spawn": "cb", "char": "caobao", "at": {"place": "xiapi", "dx": 14, "dy": -4}, "size": 0.8},
+      {"focus": ["zf", "cb", "lbu"]},
+      {"say": "narr", "text": "196년, 유비가 원술과 싸우러 간 사이, 술 취한 <em>장비</em>가 조표를 매질했어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"walk": "lbu", "to": {"place": "xiapi", "dx": 6, "dy": -8}, "ms": 1100},
+      {"walk": "zf", "to": {"place": "xiapi", "dx": -20, "dy": 10}, "ms": 900},
+      {"paint": "lu", "near": "xiapi", "r": 24},
+      {"bang": "lbu"},
+      {"say": "narr", "text": "조표가 성문을 열자, 손님으로 받아 준 여포가 서주의 주인이 됐어요.", "tip": "역사에도 하비의 장수 조표가 여포를 맞아들였다고 나와요."}
+    ]},
+    {"do": [
+      {"hide": "cb"},
+      {"par": [
+        {"walk": "lb", "to": {"place": "xiaopei", "dx": -6, "dy": 6}, "ms": 1300},
+        {"walk": "gy", "to": {"place": "xiaopei", "dx": -18, "dy": 14}, "ms": 1300},
+        {"walk": "zf", "to": {"place": "xiaopei", "dx": 6, "dy": 16}, "ms": 1300}
+      ]},
+      {"focus": ["lb", "ysh"]},
+      {"say": "narr", "text": "소패로 밀려난 유비 앞에 원술의 대군이 몰려왔어요. 그런데 여포가 뜻밖에 활을 들었어요.", "chip": "다음 화 예고"}
+    ]},
+    {"do": [{"focus": null}, {"cam": "xiaopei", "dx": -20, "dy": 0, "w": 200}, {"quiz": "복습 1 · 도겸이 죽으며 서주를 맡긴 사람은?", "opts": ["유비", "조조", "여포"], "a": 0, "explain": "\"유비가 아니면 서주는 편안할 수 없다\"는 유언을 남겼어요."}]},
+    {"do": [{"quiz": "복습 2 · 조조가 서주를 치는 사이 연주를 빼앗은 사람은?", "opts": ["여포", "원술", "원소"], "a": 0, "explain": "진궁이 끌어들인 여포가 조조의 연주를 빼앗았어요."}]},
+    {"do": [{"quiz": "복습 3 · 역사에서 도겸이 서주를 넘긴 방법은?", "opts": ["죽으며 남긴 한마디", "세 번 인장을 내밂", "조조의 명령"], "a": 0, "explain": "'세 번'은 소설의 숫자. 역사엔 유언 한마디뿐이에요."}]},
+    {"do": [{"say": "narr", "text": "11화 끝! 12화로 가려면 아래 버튼을, 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}

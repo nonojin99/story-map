@@ -1,0 +1,135 @@
+{
+  "id": "sg-10",
+  "series": "삼국지",
+  "title": "10화 · 황제를 맞이한 사람",
+  "map": "han",
+  "bar": ["cao", "yuan"],
+  "card": "카드뉴스 「삼국지 10화 · 황제를 맞이한 사람」",
+  "intro": "폐허 낙양의 굶주린 황제. 그 앞에 검은 깃발이 나타납니다. 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "황제의 조서", "서기 196년"], "card": ["장면 1", "황제의 조서", "196년, 낙양과 연주"]},
+      {"paint": "xiliang", "near": "changan", "r": 50},
+      {"paint": "cao", "near": "dongjun", "r": 30},
+      {"paint": "yuan", "near": "ye", "r": 40},
+      {"paint": "gongsun", "near": "ji", "r": 40},
+      {"paint": "hero", "near": "tan", "r": 24},
+      {"paint": "zhong", "near": "shouchun", "r": 28},
+      {"paint": "jing", "near": "xiangyang", "r": 44},
+      {"cam": "luoyang", "dx": 26, "dy": -8, "w": 120, "wait": true},
+      {"spawn": "xd", "char": "xiandi", "at": {"place": "luoyang", "dx": 2, "dy": 8}, "size": 0.9},
+      {"spawn": "cc", "char": "caocao", "at": {"place": "dongjun", "dx": -4, "dy": 6}, "pips": 4, "side": "cao"},
+      {"spawn": "xy", "char": "xunyu", "at": {"place": "dongjun", "dx": 10, "dy": 16}, "size": 0.9},
+      {"burst": {"place": "luoyang", "dx": 2, "dy": 8}, "color": "#e9c46a"},
+      {"say": "narr", "text": "굶주린 황제의 조서가 <em>조조</em>에게 달려갔어요.", "chip": "소설 장면", "tip": "<b>조서</b> = 황제의 명령서. 양표가 조조를 천거했어요."}
+    ]},
+    {"do": [
+      {"focus": ["cc", "xy"]},
+      {"say": "xunyu", "text": "\"천자를 받들어 백성의 바람을 따르십시오.\"", "tip": "<b>순욱</b>은 조조의 으뜸 참모. 이 말은 역사에도 있어요."}
+    ]},
+    {"do": [
+      {"scene": [2, "허저의 칼", "196년"], "card": ["장면 2", "허저의 칼", "소설 속 낙양 앞"]},
+      {"focus": null},
+      {"cam": "luoyang", "dx": 0, "dy": 6, "w": 100, "wait": true},
+      {"spawn": "xhd", "char": "xiahoudun", "at": {"place": "luoyang", "dx": 30, "dy": -4}, "size": 0.9},
+      {"spawn": "xc", "char": "xuchu", "at": {"place": "luoyang", "dx": 34, "dy": 10}, "size": 0.9},
+      {"spawn": "lj", "char": "lijue", "at": {"place": "luoyang", "dx": -30, "dy": 6}, "pips": 3, "side": "xiliang"},
+      {"spawn": "gs", "char": "guosi", "at": {"place": "luoyang", "dx": -28, "dy": 20}, "pips": 3, "side": "xiliang"},
+      {"par": [
+        {"walk": "lj", "to": {"place": "luoyang", "dx": -12, "dy": 6}, "ms": 1000},
+        {"walk": "gs", "to": {"place": "luoyang", "dx": -10, "dy": 20}, "ms": 1000},
+        {"walk": "xhd", "to": {"place": "luoyang", "dx": 24, "dy": 6}, "ms": 1000},
+        {"walk": "xc", "to": {"place": "luoyang", "dx": 16, "dy": 18}, "ms": 1000}
+      ]},
+      {"say": "narr", "text": "이각·곽사가 다시 황제를 쫓아왔어요. 조조의 선봉 <em>하후돈</em>이 앞장서 달려왔어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"walk": "xc", "to": {"place": "luoyang", "dx": -2, "dy": 20}, "ms": 600},
+      {"bang": "xc"},
+      {"pips": "lj", "n": 1}, {"pips": "gs", "n": 1},
+      {"par": [
+        {"walk": "lj", "to": {"place": "shan", "dx": 0, "dy": 4}, "ms": 1300},
+        {"walk": "gs", "to": {"place": "shan", "dx": 6, "dy": 16}, "ms": 1400}
+      ]},
+      {"say": "narr", "text": "거구의 장사 <em>허저</em>가 한칼에 적장을 베자, 이각·곽사가 무너졌어요.", "chip": "소설 장면", "tip": "역사엔 없는 싸움이에요."}
+    ]},
+    {"do": [
+      {"scene": [3, "엎드린 조조", "196년"], "card": ["장면 3", "엎드린 조조", "황제 앞의 조조"]},
+      {"hide": "lj"}, {"hide": "gs"},
+      {"walk": "cc", "to": {"place": "luoyang", "dx": 12, "dy": 12}, "ms": 1400},
+      {"walk": "xy", "to": {"place": "luoyang", "dx": 26, "dy": 16}, "ms": 1400},
+      {"walk": "xc", "to": {"place": "luoyang", "dx": 18, "dy": 26}, "ms": 900},
+      {"focus": ["cc", "xd"]},
+      {"say": "narr", "text": "조조는 황제 앞에 엎드렸어요. 황제는 그에게 나랏일을 맡겼어요.", "tip": "<b>사예교위</b> = 도읍 일대를 감찰하는 벼슬."}
+    ]},
+    {"do": [
+      {"spawn": "dzh", "char": "dongzhao", "at": {"place": "luoyang", "dx": 30, "dy": 0}, "size": 0.8},
+      {"focus": ["cc", "dzh"]},
+      {"say": "dongzhao", "text": "\"낙양은 폐허입니다. 허로 모시지요.\"", "tip": "성과 곡식이 갖춰진 <b>허현</b>으로 황제를 옮기자는 계책이었어요."}
+    ]},
+    {"do": [
+      {"quiz": "허현으로 옮긴 황제는 어떻게 됐을까요?", "opts": ["스스로 나라를 다스렸다", "조조의 손에 들어갔다", "다시 장안으로 갔다"], "a": 1,
+       "explain": "황제는 다시 다른 사람의 손에 들어갔어요. 이번엔 조조였어요."}
+    ]},
+    {"do": [
+      {"scene": [4, "허도", "196년 가을"], "card": ["장면 4", "허도", "196년 가을, 허"]},
+      {"hide": "dzh"},
+      {"cam": "xu", "dx": -8, "dy": 0, "w": 100, "wait": true},
+      {"par": [
+        {"walk": "xd", "to": {"place": "xu", "dx": 0, "dy": 8}, "ms": 1600},
+        {"walk": "cc", "to": {"place": "xu", "dx": 12, "dy": -4}, "ms": 1600},
+        {"walk": "xy", "to": {"place": "xu", "dx": 22, "dy": 10}, "ms": 1700},
+        {"walk": "xc", "to": {"place": "xu", "dx": -12, "dy": 16}, "ms": 1700},
+        {"walk": "xhd", "to": {"place": "xu", "dx": -14, "dy": 0}, "ms": 1700}
+      ]},
+      {"paint": "cao", "near": "xu", "r": 22},
+      {"say": "narr", "text": "196년 가을, 황제의 수레가 허에 닿았어요. 이때부터 허는 도읍, <em>허도</em>라 불렸어요."}
+    ]},
+    {"do": [
+      {"spawn": "xh", "char": "xuhuang", "at": {"place": "luoyang", "dx": 10, "dy": 10}, "size": 0.9, "side": "han"},
+      {"spawn": "mc", "char": "manchong", "at": {"place": "xu", "dx": -20, "dy": -8}, "size": 0.8},
+      {"walk": "mc", "to": {"place": "luoyang", "dx": 24, "dy": 6}, "ms": 1200},
+      {"cam": "xu", "dx": -14, "dy": 0, "w": 110},
+      {"focus": ["xh", "mc"]},
+      {"say": "manchong", "text": "\"좋은 새는 나무를 골라 앉는다고 했소.\"", "chip": "소설 장면", "tip": "양봉의 장수 <b>서황</b>은 이 말에 조조에게 넘어왔어요."}
+    ]},
+    {"do": [
+      {"side": "xh", "v": "cao"},
+      {"hide": "mc"},
+      {"walk": "xh", "to": {"place": "xu", "dx": -24, "dy": 10}, "ms": 1300},
+      {"say": "narr", "text": "서황이 조조에게 넘어온 것은 역사에도 있어요.", "tip": "서황 테두리가 조조의 색으로 바뀌었어요."}
+    ]},
+    {"do": [
+      {"scene": [5, "잠깐! 놓친 기회", "역사 확인"], "card": ["잠깐!", "천자를 끼고", "제후를 호령한다"]},
+      {"cam": "ye", "dx": 0, "dy": 6, "w": 90, "wait": true},
+      {"spawn": "ys", "char": "yuanshao", "at": {"place": "ye", "dx": -2, "dy": 4}, "pips": 5, "side": "yuan"},
+      {"spawn": "jz", "char": "juzu", "at": {"place": "ye", "dx": 14, "dy": 12}, "size": 0.8},
+      {"focus": ["ys", "jz"]},
+      {"say": "narr", "text": "'천자를 끼고 제후를 호령한다.' 사실 이 기회는 <em>원소</em>에게 먼저 왔어요.", "tip": "제갈량은 훗날 \"조조는 천자를 끼고 제후를 부린다\"고 했어요."}
+    ]},
+    {"do": [
+      {"bang": "jz"},
+      {"say": "narr", "text": "195년 겨울, 원소의 참모 <em>저수</em>가 황제를 모셔 오자고 권했어요. 원소는 외면했어요.", "tip": "『헌제전』에 남은 기록이에요."}
+    ]},
+    {"do": [
+      {"scene": [6, "대장군 자리", "196년"], "card": ["장면 6", "대장군 자리", "역사 속 원소와 둔전"]},
+      {"bang": "ys"},
+      {"say": "narr", "text": "조조가 대장군이 되자, 낮은 태위가 된 원소가 \"천자를 끼고 나를 부리느냐\" 화를 냈어요.", "tip": "<b>대장군</b> = 군대의 가장 높은 벼슬."}
+    ]},
+    {"do": [
+      {"cam": "xu", "dx": 0, "dy": 0, "w": 100, "wait": true},
+      {"focus": ["cc", "xd"]},
+      {"paint": "cao", "near": "xu", "r": 32},
+      {"say": "narr", "text": "조조는 대장군 자리를 원소에게 넘겨주었어요. 대신 허 둘레에 <em>둔전</em>을 열어 그해 백만 곡을 거뒀어요.", "tip": "<b>둔전</b> = 떠도는 백성과 군사에게 땅을 줘 농사짓게 한 제도."}
+    ]},
+    {"do": [
+      {"cam": "tan", "dx": -30, "dy": -6, "w": 140, "wait": true},
+      {"focus": ["cc"]},
+      {"say": "narr", "text": "그보다 3년 전 193년, 아버지를 잃은 조조가 <em>서주</em>로 향했어요. 그 싸움터에 유비가 뛰어듭니다.", "chip": "다음 화 예고"}
+    ]},
+    {"do": [{"focus": null}, {"cam": "xu", "dx": 0, "dy": -10, "w": 300}, {"quiz": "복습 1 · 조조가 황제를 옮겨 간 새 도읍은?", "opts": ["허(허도)", "업", "장안"], "a": 0, "explain": "성과 곡식이 갖춰진 허현이에요. 이때부터 허도라 불렸어요."}]},
+    {"do": [{"quiz": "복습 2 · \"천자를 받들라\"고 조조에게 권한 참모는?", "opts": ["순욱", "저수", "진궁"], "a": 0, "explain": "순욱이 천자를 받들어 백성의 바람을 따르라고 권했어요."}]},
+    {"do": [{"quiz": "복습 3 · 원소에게 먼저 황제를 모시자고 권한 참모는?", "opts": ["저수", "순욱", "동소"], "a": 0, "explain": "저수가 먼저 권했지만, 원소는 받아들이지 않았어요."}]},
+    {"do": [{"say": "narr", "text": "10화 끝! 11화로 가려면 아래 버튼을, 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}

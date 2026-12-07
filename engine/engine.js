@@ -188,9 +188,11 @@ async function recPlay() {
 const nextEp = () => { const k = IDX.findIndex(e => e.id === EP.id); return k >= 0 ? IDX[k + 1] : undefined; };
 function epMenu() {
   const box = $('eplist'), ul = $('epitems'); ul.innerHTML = '';
-  let ser = '';
+  let ser = '', sea = '';
+  const head = (cls, txt) => { const h = document.createElement('li'); h.className = cls; h.textContent = txt; ul.appendChild(h); };
   IDX.forEach(e => {
-    if (e.series !== ser) { ser = e.series; const h = document.createElement('li'); h.className = 'ser'; h.textContent = ser; ul.appendChild(h); }
+    if (e.series !== ser) { ser = e.series; sea = ''; head('ser', ser); }
+    if (e.season && e.season !== sea) { sea = e.season; head('sea', sea); }
     const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
     b.innerHTML = `<b>${e.title}</b><span>${e.when || ''}</span>`; if (e.id === EP.id) { b.classList.add('cur'); b.setAttribute('aria-current', 'true'); }
     b.onclick = () => { if (e.id === EP.id) box.hidden = true; else location.hash = e.id; };

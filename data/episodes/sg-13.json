@@ -1,0 +1,127 @@
+{
+  "id": "sg-13",
+  "series": "삼국지",
+  "title": "13화 · 백문루",
+  "map": "han",
+  "bar": ["cao", "lu"],
+  "card": "카드뉴스 「삼국지 13화 · 백문루」",
+  "intro": "198년 겨울, 조조와 유비가 여포의 하비성을 에워쌌어요. 천하무적 여포의 마지막 싸움이에요. 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "하후돈의 눈", "서기 198년"], "card": ["장면 1", "하후돈의 눈", "198년, 서주"]},
+      {"paint": "xiliang", "near": "changan", "r": 40},
+      {"paint": "cao", "near": "xu", "r": 40},
+      {"paint": "cao", "near": "dongjun", "r": 30},
+      {"paint": "yuan", "near": "ye", "r": 40},
+      {"paint": "gongsun", "near": "ji", "r": 40},
+      {"paint": "lu", "near": "xiapi", "r": 30},
+      {"paint": "zhong", "near": "shouchun", "r": 26},
+      {"paint": "jing", "near": "xiangyang", "r": 44},
+      {"cam": "xiapi", "dx": -10, "dy": -4, "w": 100, "wait": true},
+      {"spawn": "lbu", "char": "lubu", "at": {"place": "xiapi", "dx": 6, "dy": 4}, "pips": 4, "side": "lu"},
+      {"spawn": "gs", "char": "gaoshun", "at": {"place": "xiapi", "dx": -14, "dy": -14}, "pips": 2},
+      {"spawn": "cg", "char": "chengong", "at": {"place": "xiapi", "dx": 18, "dy": -8}, "size": 0.8, "side": "lu"},
+      {"spawn": "zl", "char": "zhangliao", "at": {"place": "xiapi", "dx": 16, "dy": 16}, "size": 0.8},
+      {"spawn": "cc", "char": "caocao", "at": {"place": "xiaopei", "dx": -20, "dy": 4}, "pips": 6, "side": "cao"},
+      {"spawn": "xhd", "char": "xiahoudun", "at": {"place": "xiaopei", "dx": -6, "dy": -8}, "size": 0.9},
+      {"spawn": "lb", "char": "liubei", "at": {"place": "xiaopei", "dx": -8, "dy": 14}, "pips": 1},
+      {"walk": "xhd", "to": {"place": "xiapi", "dx": -26, "dy": -18}, "ms": 1200},
+      {"focus": ["xhd", "gs"]},
+      {"bang": "xhd"},
+      {"say": "narr", "text": "싸움 중 날아온 화살이 <em>하후돈</em>의 왼눈에 박혔어요.", "tip": "눈을 다친 건 역사에도 있어요."}
+    ]},
+    {"do": [
+      {"scene": [2, "물에 잠긴 하비성", "198년 겨울"], "card": ["장면 2", "물에 잠긴 하비성", "하비성 포위"]},
+      {"focus": null},
+      {"par": [
+        {"walk": "cc", "to": {"place": "xiapi", "dx": -26, "dy": 4}, "ms": 1500},
+        {"walk": "lb", "to": {"place": "xiapi", "dx": -20, "dy": 22}, "ms": 1500}
+      ]},
+      {"burst": {"place": "xiapi", "dx": -6, "dy": 0}, "color": "#4a87c9"},
+      {"burst": {"place": "xiapi", "dx": 10, "dy": 8}, "color": "#4a87c9"},
+      {"pips": "lbu", "n": 2},
+      {"say": "narr", "text": "조조는 강둑을 터서 하비성을 물에 잠기게 했어요.", "tip": "성 옆을 흐르는 강물을 성 안으로 끌어들였어요."}
+    ]},
+    {"do": [
+      {"focus": ["cg", "lbu"]},
+      {"say": "narr", "text": "<em>진궁</em>은 성 밖에 진을 치자고 했지만, 여포는 아내의 만류에 주저앉았어요."}
+    ]},
+    {"do": [
+      {"scene": [3, "금주령의 밤", "198년"], "card": ["장면 3", "금주령의 밤", "하비성 안"]},
+      {"spawn": "hc", "char": "houcheng", "at": {"place": "xiapi", "dx": -4, "dy": 18}, "size": 0.8, "side": "lu"},
+      {"focus": ["lbu", "hc"]},
+      {"say": "narr", "text": "여포는 술을 금했어요. 이를 어긴 <em>후성</em>을 매질하자, 부하들이 잠든 여포를 묶었어요.", "chip": "소설 장면", "tip": "역사에선 후성 등이 진궁을 묶어 조조에게 항복했어요."}
+    ]},
+    {"do": [
+      {"side": "hc", "v": "cao"},
+      {"walk": "hc", "to": {"place": "xiapi", "dx": -20, "dy": 10}, "ms": 800},
+      {"paint": "cao", "near": "xiapi", "r": 30},
+      {"quiz": "묶인 여포는 조조에게 무엇을 부탁했을까요?", "opts": ["살려 주면 기병을 맡겠다", "유비를 죽여 달라", "고향에 보내 달라"], "a": 0,
+       "explain": "\"내가 기병을 맡으면 천하는 그대 것\"이라며 살려 달라고 매달렸어요."}
+    ]},
+    {"do": [
+      {"scene": [4, "백문루 위에서", "198년 겨울"], "card": ["장면 4", "백문루 위에서", "하비성 남문"]},
+      {"hide": "hc"},
+      {"cam": "xiapi", "dx": -2, "dy": 6, "w": 80, "wait": true},
+      {"walk": "cc", "to": {"place": "xiapi", "dx": -14, "dy": 2}, "ms": 900},
+      {"walk": "lb", "to": {"place": "xiapi", "dx": -10, "dy": 18}, "ms": 900},
+      {"focus": ["lbu", "cc", "lb"]},
+      {"say": "lubu", "text": "\"밧줄이 너무 조이오.\""}
+    ]},
+    {"do": [
+      {"say": "caocao", "text": "\"범을 묶는데 느슨할 수야.\"", "tip": "이 문답은 역사에도 적혀 있어요."}
+    ]},
+    {"do": [
+      {"say": "lubu", "text": "\"내가 기병을 맡으면 천하는 그대 것이오.\""}
+    ]},
+    {"do": [
+      {"bang": "lb"},
+      {"say": "liubei", "text": "\"정원과 동탁을 잊으셨습니까?\"", "tip": "여포가 '아버지'로 모시다 죽인 두 사람이에요."}
+    ]},
+    {"do": [
+      {"bang": "lbu"},
+      {"say": "lubu", "text": "\"귀 큰 놈이 제일 못 믿을 놈이다!\"", "tip": "유비는 귀가 아주 컸대요. 이 말도 역사에 있어요."}
+    ]},
+    {"do": [
+      {"scene": [5, "진궁의 마지막 걸음", "198년"], "card": ["장면 5", "진궁의 마지막 걸음", "백문루 아래"]},
+      {"focus": ["cg", "cc"]},
+      {"walk": "cg", "to": {"place": "xiapi", "dx": 10, "dy": 22}, "ms": 1200},
+      {"say": "narr", "text": "진궁은 살려 달라 하지 않고 스스로 걸어 나갔어요."},
+      {"say": "chengong", "text": "\"노모는 공의 손에 달렸소.\"", "tip": "조조는 진궁의 어머니를 끝까지 돌봤어요."}
+    ]},
+    {"do": [
+      {"hide": "cg"},
+      {"scene": [6, "잠깐! 장료는?", "역사 확인"], "card": ["잠깐!", "장료는", "어떻게 살았나"]},
+      {"focus": ["zl"]},
+      {"say": "narr", "text": "소설에선 조조를 꾸짖던 <em>장료</em>를 관우가 무릎 꿇고 살려 달라 했어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"side": "zl", "v": "cao"},
+      {"walk": "zl", "to": {"place": "xiapi", "dx": -26, "dy": 20}, "ms": 1000},
+      {"say": "narr", "text": "역사의 장료는 군사를 이끌고 조조에게 항복했어요. 훗날 조조의 이름난 장수가 돼요.", "tip": "장료 테두리가 조조의 색으로 바뀌었어요."}
+    ]},
+    {"do": [
+      {"scene": [7, "여포의 최후", "198년 겨울"], "card": ["장면 7", "여포의 최후", "서주는 조조에게"]},
+      {"focus": ["lbu", "gs"]},
+      {"fall": "lbu"},
+      {"fall": "gs"},
+      {"say": "narr", "text": "천하를 누비던 여포는 백문루 아래서 숨을 거뒀어요. 서주는 이제 조조의 손에 들어갔어요."}
+    ]},
+    {"do": [
+      {"hide": "lbu"}, {"hide": "gs"},
+      {"cam": "xu", "dx": 4, "dy": 4, "w": 100, "wait": true},
+      {"spawn": "xd", "char": "xiandi", "at": {"place": "xu", "dx": -2, "dy": 6}, "size": 0.9},
+      {"spawn": "gy", "char": "guanyu", "at": {"place": "xu", "dx": 26, "dy": 20}, "size": 0.9},
+      {"par": [
+        {"walk": "cc", "to": {"place": "xu", "dx": 10, "dy": -6}, "ms": 1800},
+        {"walk": "lb", "to": {"place": "xu", "dx": 18, "dy": 10}, "ms": 1800}
+      ]},
+      {"focus": ["xd", "cc", "gy"]},
+      {"say": "narr", "text": "허도의 사냥터에서 조조가 황제의 활을 쏘았어요. 그 순간, 관우가 칼을 들었어요.", "chip": "다음 화 예고"}
+    ]},
+    {"do": [{"focus": null}, {"cam": "xiapi", "dx": -30, "dy": 0, "w": 200}, {"quiz": "복습 1 · 하비성을 물에 잠기게 한 사람은?", "opts": ["조조", "여포", "진궁"], "a": 0, "explain": "조조가 강둑을 터서 하비성을 물에 잠기게 했어요."}]},
+    {"do": [{"quiz": "복습 2 · 여포가 \"제일 못 믿을 놈\"이라 외친 사람은?", "opts": ["유비", "조조", "진궁"], "a": 0, "explain": "유비가 \"정원과 동탁을 잊으셨습니까\" 하자 여포가 외쳤어요."}]},
+    {"do": [{"quiz": "복습 3 · 역사에서 장료는 어떻게 살아남았나요?", "opts": ["군사를 이끌고 항복했다", "관우가 살려 달라 빌었다", "몰래 달아났다"], "a": 0, "explain": "관우의 간청은 소설 이야기. 역사의 장료는 무리를 이끌고 항복했어요."}]},
+    {"do": [{"say": "narr", "text": "13화 끝! 14화로 가려면 아래 버튼을, 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}

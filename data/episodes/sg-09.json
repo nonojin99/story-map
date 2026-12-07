@@ -1,0 +1,120 @@
+{
+  "id": "sg-09",
+  "series": "삼국지",
+  "title": "9화 · 황제의 피난길",
+  "map": "han",
+  "bar": ["xiliang", "han"],
+  "card": "카드뉴스 「삼국지 9화 · 황제의 피난길」",
+  "intro": "시즌 2 · 군웅할거의 시작이에요. 동탁이 죽은 뒤, 장안의 황제는 어떻게 됐을까요? 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "두 늑대", "서기 195년"], "card": ["장면 1", "두 늑대", "195년 봄, 장안"]},
+      {"paint": "xiliang", "near": "changan", "r": 60},
+      {"paint": "cao", "near": "dongjun", "r": 28},
+      {"paint": "yuan", "near": "ye", "r": 40},
+      {"paint": "gongsun", "near": "ji", "r": 40},
+      {"paint": "xu", "near": "tan", "r": 26},
+      {"paint": "zhong", "near": "shouchun", "r": 28},
+      {"paint": "jing", "near": "xiangyang", "r": 44},
+      {"cam": "changan", "dx": 6, "dy": 10, "w": 90, "wait": true},
+      {"spawn": "lj", "char": "lijue", "at": {"place": "changan", "dx": -8, "dy": 6}, "pips": 4, "side": "xiliang"},
+      {"spawn": "gs", "char": "guosi", "at": {"place": "changan", "dx": 22, "dy": 10}, "pips": 4, "side": "xiliang"},
+      {"spawn": "xd", "char": "xiandi", "at": {"place": "changan", "dx": 8, "dy": 22}, "size": 0.9},
+      {"say": "narr", "text": "192년 왕윤을 죽인 <em>이각</em>과 <em>곽사</em>가 장안을 쥐었어요. 3년 뒤, 둘은 서로 등을 돌렸어요.", "tip": "황제(헌제)는 이때 열다섯 살이었어요."}
+    ]},
+    {"do": [
+      {"walk": "xd", "to": {"place": "changan", "dx": -6, "dy": 18}, "ms": 900},
+      {"fire": "changan", "as": "ca"},
+      {"bang": "lj"},
+      {"say": "narr", "text": "195년 봄, 이각이 황제의 수레를 제 진영으로 끌고 갔어요. 궁궐은 불탔어요."}
+    ]},
+    {"do": [
+      {"scene": [2, "양표의 꾀", "195년"], "card": ["장면 2", "양표의 꾀", "소설 속 장안"]},
+      {"spawn": "yb", "char": "yangbiao", "at": {"place": "changan", "dx": 10, "dy": 32}, "size": 0.9},
+      {"focus": ["yb", "gs"]},
+      {"say": "yangbiao", "text": "\"곽사의 아내는 질투가 심하다지요.\"", "chip": "소설 장면", "tip": "양표의 부인이 곽사의 아내에게 이각과 얽힌 소문을 흘렸어요."}
+    ]},
+    {"do": [
+      {"quiz": "이각이 보낸 음식에 곽사의 아내는 무엇을 했을까요?", "opts": ["독을 넣고 의심을 부추겼다", "몰래 다 먹어 버렸다", "그대로 돌려보냈다"], "a": 0,
+       "explain": "\"밖에서 온 음식은 조심하셔야죠.\" 곽사의 아내는 음식에 독을 넣었어요."}
+    ]},
+    {"do": [
+      {"bang": "gs"},
+      {"say": "narr", "text": "개에게 먼저 주자 개가 쓰러졌어요. 곽사는 이각이 자기를 죽이려 한다고 믿었어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"focus": ["lj", "gs", "yb"]},
+      {"walk": "yb", "to": {"place": "changan", "dx": 28, "dy": 22}, "ms": 800},
+      {"say": "guosi", "text": "\"놈이 황제를 잡았다면 나는 대신들을 잡겠다!\"", "chip": "소설 장면", "tip": "화해하라고 찾아온 양표 등 대신들이 곽사 진영에 갇혔어요."}
+    ]},
+    {"do": [
+      {"scene": [3, "잠깐! 진짜 이유는?", "역사 확인"], "card": ["잠깐!", "두 늑대를", "갈라놓은 건?"]},
+      {"say": "narr", "text": "역사에선 양표의 꾀가 아니었어요. 곽사의 아내가 스스로 의심해 꾸민 일이었어요.", "tip": "『전략』과 『후한기』의 기록이에요."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "독이라며 내민 것도 사실은 <em>삭힌 콩</em>이었어요.", "tip": "삭힌 콩(豉) = 콩을 띄워 만든 양념. 메주와 비슷해요."}
+    ]},
+    {"do": [
+      {"scene": [4, "동쪽으로", "195년 가을"], "card": ["장면 4", "동쪽으로", "195년 가을"]},
+      {"hide": "yb"},
+      {"unfire": "ca"},
+      {"cam": "changan", "dx": 30, "dy": 4, "w": 120, "wait": true},
+      {"spawn": "yf", "char": "yangfeng", "at": {"place": "changan", "dx": 4, "dy": 28}, "size": 0.9},
+      {"spawn": "dc", "char": "dongcheng", "at": {"place": "changan", "dx": -10, "dy": 30}, "size": 0.9},
+      {"focus": ["xd", "yf", "dc"]},
+      {"par": [
+        {"walk": "xd", "to": {"place": "shan", "dx": 0, "dy": 8}, "ms": 2000},
+        {"walk": "yf", "to": {"place": "shan", "dx": 12, "dy": 14}, "ms": 2000},
+        {"walk": "dc", "to": {"place": "shan", "dx": -10, "dy": 14}, "ms": 2000}
+      ]},
+      {"say": "narr", "text": "두 늑대가 잠시 화해하자 황제는 장안을 떠났어요. <em>양봉</em>과 <em>동승</em>이 수레를 지켰어요."}
+    ]},
+    {"do": [
+      {"focus": ["xd", "lj", "gs"]},
+      {"par": [
+        {"walk": "lj", "to": {"place": "shan", "dx": -30, "dy": 4}, "ms": 1600},
+        {"walk": "gs", "to": {"place": "shan", "dx": -26, "dy": 18}, "ms": 1700}
+      ]},
+      {"say": "narr", "text": "곧 마음을 바꾼 이각·곽사가 다시 뒤를 쫓았어요."}
+    ]},
+    {"do": [
+      {"scene": [5, "밤의 황하", "195년 겨울"], "card": ["장면 5", "밤의 황하", "195년 겨울"]},
+      {"cam": "shan", "dx": -2, "dy": 0, "w": 90, "wait": true},
+      {"focus": ["xd", "yf", "dc"]},
+      {"say": "narr", "text": "강 언덕은 열 길이 넘었어요. 황제는 비단에 묶여 배로 내려갔어요.", "tip": "<b>열 길</b> = 어른 키의 열 배쯤."}
+    ]},
+    {"do": [
+      {"par": [
+        {"walk": "xd", "to": {"place": "hedong", "dx": 4, "dy": 4}, "ms": 1500},
+        {"walk": "yf", "to": {"place": "hedong", "dx": 16, "dy": 8}, "ms": 1500},
+        {"walk": "dc", "to": {"place": "hedong", "dx": -8, "dy": 8}, "ms": 1500}
+      ]},
+      {"say": "narr", "text": "배에 매달리는 사람들을 장수들이 쳐 냈어요. 황제는 어둠 속에서 강을 건넜어요."}
+    ]},
+    {"do": [
+      {"scene": [6, "폐허의 도읍", "196년"], "card": ["장면 6", "폐허의 도읍", "196년, 낙양"]},
+      {"cam": "luoyang", "dx": 2, "dy": 6, "w": 90, "wait": true},
+      {"par": [
+        {"walk": "xd", "to": {"place": "luoyang", "dx": 2, "dy": 8}, "ms": 1500},
+        {"walk": "yf", "to": {"place": "luoyang", "dx": -10, "dy": 16}, "ms": 1500},
+        {"walk": "dc", "to": {"place": "luoyang", "dx": 14, "dy": 18}, "ms": 1500}
+      ]},
+      {"paint": "han", "near": "luoyang", "r": 12},
+      {"say": "narr", "text": "196년, 황제는 폐허가 된 <em>낙양</em>으로 돌아왔어요. 궁궐은 불타 없었어요.", "tip": "황제는 옛 환관의 집에 머물렀어요."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "관리들은 들풀 속 곡식을 뜯었고, 대신들은 무너진 담에 기대 살았어요. 굶어 죽는 이도 나왔어요."}
+    ]},
+    {"do": [
+      {"cam": "luoyang", "dx": 30, "dy": -6, "w": 130, "wait": true},
+      {"spawn": "cc", "char": "caocao", "at": {"place": "dongjun", "dx": -6, "dy": 6}, "pips": 4, "side": "cao"},
+      {"walk": "cc", "to": {"place": "dongjun", "dx": -18, "dy": 12}, "ms": 900},
+      {"focus": ["xd", "cc"]},
+      {"say": "narr", "text": "굶주린 황제를 향해 동쪽에서 깃발이 다가왔어요. 누가 황제를 맞이할까요?", "chip": "다음 화 예고"}
+    ]},
+    {"do": [{"focus": null}, {"cam": "luoyang", "dx": 0, "dy": 0, "w": 300}, {"quiz": "복습 1 · 195년 황제의 수레를 제 진영으로 끌고 간 사람은?", "opts": ["이각", "동탁", "조조"], "a": 0, "explain": "동탁의 부하였던 이각이 황제를 끌고 갔어요."}]},
+    {"do": [{"quiz": "복습 2 · 역사에서 이각과 곽사가 갈라선 까닭은?", "opts": ["곽사 아내의 질투", "양표의 이간질", "황제의 명령"], "a": 0, "explain": "양표의 꾀는 소설 이야기. 역사에선 곽사의 아내가 스스로 의심했어요."}]},
+    {"do": [{"quiz": "복습 3 · 196년 황제가 돌아간 옛 도읍은?", "opts": ["낙양", "장안", "업"], "a": 0, "explain": "불탄 낙양으로 돌아왔지만 궁궐도 먹을 것도 없었어요."}]},
+    {"do": [{"say": "narr", "text": "9화 끝! 10화로 가려면 아래 버튼을, 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}

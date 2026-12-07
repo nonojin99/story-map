@@ -10,7 +10,7 @@
 ## 구조 (자세한 표는 README.md)
 - `engine/` 재생 엔진. **회차 내용을 엔진 코드에 넣지 않는다.**
 - `data/episodes/<id>.json` 회차 대본. 새 회차 = JSON 파일 추가. 주소 `#<id>`로 연다 (예: `#sg-02`).
-- `data/episodes/index.json` 회차 목록(회차 선택 메뉴·다음 화 버튼). 새 회차를 만들면 여기에도 추가.
+- `data/episodes/index.json` 회차 목록(회차 선택 메뉴·다음 화 버튼). 새 회차를 만들면 여기에도 추가. `season`(예: "시즌 2 · 군웅할거")으로 메뉴가 묶인다.
 - 릴스: 대본 비트에 `"reel": true`, `node tools/reel.mjs <id>` → `out/` (README 참고).
 - `data/characters.json` 인물(이름, 초상 `img`, 대체 한자 `ch`, 세력 `side`).
 - `data/maps/han.json` 후한 13주 지도. `tools/build_geo.py`로 다시 만든다. 장소 키는 `places`에 추가.

@@ -13,7 +13,7 @@
   "hero": {
    "n": "의병",
    "ring": "#3f7d4e",
-   "land": "#e8cdb0"
+   "land": "#b9d9b0"
   },
   "dong": {
    "n": "동탁",
@@ -44,6 +44,36 @@
    "n": "유표",
    "ring": "#2e7c7a",
    "land": "#a8d0cb"
+  },
+  "cao": {
+   "n": "조조",
+   "ring": "#2f3a4a",
+   "land": "#c5ccd6"
+  },
+  "lu": {
+   "n": "여포",
+   "ring": "#8b2d2d",
+   "land": "#e6b3a6"
+  },
+  "yuan": {
+   "n": "원소",
+   "ring": "#8a6d12",
+   "land": "#e6d39a"
+  },
+  "zhong": {
+   "n": "원술",
+   "ring": "#6b4a2b",
+   "land": "#d8bf9a"
+  },
+  "xu": {
+   "n": "도겸",
+   "ring": "#6a7f2a",
+   "land": "#e1e4ab"
+  },
+  "xiliang": {
+   "n": "이각·곽사",
+   "ring": "#4b3a63",
+   "land": "#b9a3c9"
   }
  },
  "chars": {
@@ -261,6 +291,116 @@
    "n": "서영",
    "ch": "徐",
    "side": "dong"
+  },
+  "taoqian": {
+   "n": "도겸",
+   "img": "taoqian",
+   "side": "xu"
+  },
+  "xunyu": {
+   "n": "순욱",
+   "img": "xunyu",
+   "side": "cao"
+  },
+  "xiahoudun": {
+   "n": "하후돈",
+   "img": "xiahoudun",
+   "side": "cao"
+  },
+  "xuchu": {
+   "n": "허저",
+   "img": "xuchu",
+   "side": "cao"
+  },
+  "xuhuang": {
+   "n": "서황",
+   "img": "xuhuang",
+   "side": "cao"
+  },
+  "dongcheng": {
+   "n": "동승",
+   "img": "dongcheng",
+   "side": "han"
+  },
+  "jiling": {
+   "n": "기령",
+   "img": "jiling",
+   "side": "zhong"
+  },
+  "gaoshun": {
+   "n": "고순",
+   "img": "gaoshun",
+   "side": "lu"
+  },
+  "zhangliao": {
+   "n": "장료",
+   "img": "zhangliao",
+   "side": "lu"
+  },
+  "guojia": {
+   "n": "곽가",
+   "img": "guojia",
+   "side": "cao"
+  },
+  "chengyu": {
+   "n": "정욱",
+   "img": "chengyu",
+   "side": "cao"
+  },
+  "yangbiao": {
+   "n": "양표",
+   "ch": "彪",
+   "side": "han"
+  },
+  "yangfeng": {
+   "n": "양봉",
+   "ch": "奉",
+   "side": "han"
+  },
+  "mizhu": {
+   "n": "미축",
+   "ch": "竺",
+   "side": "xu"
+  },
+  "chendeng": {
+   "n": "진등",
+   "ch": "登",
+   "side": "xu"
+  },
+  "caobao": {
+   "n": "조표",
+   "ch": "豹",
+   "side": "xu"
+  },
+  "dongzhao": {
+   "n": "동소",
+   "ch": "昭",
+   "side": "cao"
+  },
+  "manchong": {
+   "n": "만총",
+   "ch": "寵",
+   "side": "cao"
+  },
+  "juzu": {
+   "n": "저수",
+   "ch": "授",
+   "side": "yuan"
+  },
+  "chezhou": {
+   "n": "차주",
+   "ch": "冑",
+   "side": "cao"
+  },
+  "houcheng": {
+   "n": "후성",
+   "ch": "成",
+   "side": "lu"
+  },
+  "chengui": {
+   "n": "진규",
+   "ch": "珪",
+   "side": "lu"
   }
  }
 }
