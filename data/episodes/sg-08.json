@@ -1,0 +1,121 @@
+{
+  "id": "sg-08",
+  "series": "삼국지",
+  "title": "8화 · 동탁의 최후",
+  "map": "han",
+  "bar": ["dong", "han"],
+  "card": "카드뉴스 「삼국지 8화 · 동탁의 최후」",
+  "intro": "시즌 1 마지막 화예요. 궁궐 곁문 뒤에 창을 든 군사들이 숨어 있어요. 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "불길한 징조", "서기 192년"], "card": ["장면 1", "불길한 징조", "소설 속 미오에서 장안으로"]},
+      {"paint": "dong", "near": "changan", "r": 60},
+      {"paint": "coal", "near": "suanzao", "r": 30},
+      {"paint": "jing", "near": "xiangyang", "r": 44},
+      {"paint": "gongsun", "near": "ji", "r": 40},
+      {"cam": "changan", "dx": -12, "dy": 8, "w": 90, "wait": true},
+      {"spawn": "dz", "char": "dongzhuo", "at": {"place": "mei", "dx": 0, "dy": 8}, "pips": 6},
+      {"spawn": "ls", "char": "lisu", "at": {"place": "mei", "dx": 12, "dy": 14}, "size": 0.9},
+      {"spawn": "lb", "char": "lubu", "at": {"place": "changan", "dx": -2, "dy": -4}, "pips": 3},
+      {"focus": ["dz", "ls"]},
+      {"par": [
+        {"walk": "dz", "to": {"place": "mei", "dx": 12, "dy": 6}, "ms": 900},
+        {"walk": "ls", "to": {"place": "mei", "dx": 22, "dy": 14}, "ms": 900}
+      ]},
+      {"burst": {"tok": "dz"}, "color": "#7a6a55"},
+      {"say": "narr", "text": "미오를 떠나 궁으로 가는 길. 수레바퀴가 부러지고 말굴레가 끊어졌어요.", "chip": "소설 장면", "tip": "<b>말굴레</b> = 말 머리에 씌워 고삐를 매는 줄."}
+    ]},
+    {"do": [
+      {"bang": "ls"},
+      {"say": "lisu", "text": "\"낡은 것을 버리고 새것을 얻을 징조입니다.\"", "chip": "소설 장면", "tip": "놀란 동탁에게 이숙이 이렇게 둘러댔어요."}
+    ]},
+    {"do": [
+      {"scene": [2, "북쪽 곁문", "192년 초여름"], "card": ["장면 2", "북쪽 곁문", "192년, 장안 궁궐"]},
+      {"par": [
+        {"walk": "dz", "to": {"place": "changan", "dx": -10, "dy": 8}, "ms": 1400},
+        {"walk": "ls", "to": {"place": "changan", "dx": -16, "dy": 0}, "ms": 1300}
+      ]},
+      {"cam": "changan", "dx": -8, "dy": 4, "w": 80, "wait": true},
+      {"focus": ["dz", "ls", "lb"]},
+      {"bang": "ls"},
+      {"say": "narr", "text": "수레가 곁문에 들어서자 위병 옷을 입은 군사 열 명 남짓이 뛰쳐나왔어요. 이숙이 먼저 극을 내질렀어요.", "tip": "<b>극</b> = 창에 낫 같은 날을 붙인 무기."}
+    ]},
+    {"do": [
+      {"quiz": "창끝이 동탁을 향했어요. 어떻게 됐을까요?", "opts": ["그 자리에서 쓰러졌다", "옷 안의 갑옷에 막혔다", "창이 빗나갔다"], "a": 1,
+       "explain": "동탁은 조정에 나가는 예복 안에도 갑옷을 입었어요. 수레에서 굴러떨어져 팔만 다쳤어요."}
+    ]},
+    {"do": [
+      {"bang": "dz"},
+      {"say": "dongzhuo", "text": "\"여포는 어디 있느냐!\""}
+    ]},
+    {"do": [
+      {"walk": "lb", "to": {"place": "changan", "dx": -6, "dy": 4}, "ms": 600},
+      {"bang": "lb"},
+      {"say": "lubu", "text": "\"조서가 있다, 역적을 친다!\"", "tip": "<b>조서</b> = 황제의 명령서."}
+    ]},
+    {"do": [
+      {"fall": "dz"},
+      {"burst": "changan", "color": "#c0392b"},
+      {"paint": "han", "near": "changan", "r": 60},
+      {"say": "narr", "text": "192년 초여름, 여포의 손에 동탁이 쓰러졌어요. 장안 사람들은 길에서 춤을 췄어요.", "tip": "땅 색이 한나라 조정 색으로 돌아왔어요."}
+    ]},
+    {"do": [
+      {"spawn": "cy", "char": "caiyong", "at": {"place": "changan", "dx": 12, "dy": 18}, "size": 0.9},
+      {"spawn": "wy", "char": "wangyun", "at": {"place": "changan", "dx": 4, "dy": 20}, "size": 0.9},
+      {"focus": ["cy", "wy"]},
+      {"say": "narr", "text": "학자 <em>채옹</em>은 동탁의 죽음에 탄식했다가 왕윤에게 갇혀 옥에서 죽었어요.", "tip": "소설에선 동탁의 시신 앞에서 울었어요."}
+    ]},
+    {"do": [
+      {"scene": [3, "가후의 한마디", "192년"], "card": ["장면 3", "가후의 한마디", "동탁의 부하들"]},
+      {"hide": "cy"},
+      {"hide": "dz"},
+      {"cam": "changan", "dx": 24, "dy": -2, "w": 120, "wait": true},
+      {"spawn": "lj", "char": "lijue", "at": {"place": "hedong", "dx": -4, "dy": 10}, "pips": 3},
+      {"spawn": "gs", "char": "guosi", "at": {"place": "hedong", "dx": 10, "dy": 14}, "pips": 3, "size": 0.9},
+      {"spawn": "jx", "char": "jiaxu", "at": {"place": "hedong", "dx": 4, "dy": -4}, "size": 0.9},
+      {"focus": ["lj", "gs", "jx", "wy"]},
+      {"say": "narr", "text": "왕윤은 동탁의 부하들을 용서하지 않았어요. 겁먹은 <em>이각</em>과 <em>곽사</em>는 달아나려 했어요."}
+    ]},
+    {"do": [
+      {"bang": "jx"},
+      {"say": "jiaxu", "text": "\"군사를 버리고 달아나면 정장 하나에게도 잡힙니다.\"", "tip": "<b>정장</b> = 마을의 말단 관리. 가후는 \"장안을 치자\"고 했어요."}
+    ]},
+    {"do": [
+      {"scene": [4, "잠깐! 진짜 계획은?", "역사 확인"], "card": ["잠깐!", "동탁을 쓰러뜨린", "진짜 계획은?"]},
+      {"focus": ["wy", "lb"]},
+      {"say": "narr", "text": "역사에선 <em>왕윤</em>이 <em>사손서</em> 등 대신들과 꾀하고 여포를 끌어들였어요.", "tip": "조서는 사손서가 직접 써서 여포에게 줬어요."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "초선의 연환계는 소설이 만든 이야기예요. 여포를 설득한 왕윤의 말은 역사에도 있어요."}
+    ]},
+    {"do": [
+      {"scene": [5, "장안 함락", "192년"], "card": ["장면 5", "장안 함락", "열흘이 안 돼"]},
+      {"focus": ["lj", "gs", "lb", "wy"]},
+      {"pips": "lj", "n": 6}, {"pips": "gs", "n": 5},
+      {"par": [
+        {"walk": "lj", "to": {"place": "changan", "dx": 10, "dy": -8}, "ms": 1800},
+        {"walk": "gs", "to": {"place": "changan", "dx": 20, "dy": 4}, "ms": 1900},
+        {"walk": "jx", "to": {"place": "changan", "dx": 22, "dy": -12}, "ms": 2000}
+      ]},
+      {"paint": "dong", "near": "changan", "r": 60},
+      {"burst": "changan", "color": "#c0392b"},
+      {"say": "narr", "text": "이각·곽사의 군사 10여만이 몰려와, 열흘이 안 돼 장안이 무너졌어요."}
+    ]},
+    {"do": [
+      {"walk": "lb", "to": {"place": "nanyang", "dx": -6, "dy": 4}, "ms": 2000},
+      {"focus": ["lj", "gs", "wy"]},
+      {"bang": "wy"},
+      {"say": "wangyun", "text": "\"왕윤이 여기 있다!\"", "chip": "소설 장면", "tip": "여포는 달아나고, 남은 왕윤은 죽임을 당했어요."}
+    ]},
+    {"do": [
+      {"fall": "wy"},
+      {"spawn": "xd", "char": "xiandi", "at": {"place": "changan", "dx": 0, "dy": 6}, "size": 0.9},
+      {"focus": ["xd", "lj", "gs"]},
+      {"say": "narr", "text": "열두 살 황제는 이각·곽사의 손에 넘어갔어요. 동탁은 사라졌지만, 천하는 더 잘게 흩어졌어요.", "chip": "시즌 1 끝"}
+    ]},
+    {"do": [{"focus": null}, {"cam": "luoyang", "dx": 10, "dy": 0, "w": 380}, {"quiz": "복습 1 · 동탁을 쓰러뜨린 사람은?", "opts": ["여포", "조조", "손견"], "a": 0, "explain": "동탁의 양아들이던 여포가 \"역적을 친다\"며 동탁을 쳤어요."}]},
+    {"do": [{"quiz": "복습 2 · \"장안을 치자\"며 이각·곽사를 부추긴 사람은?", "opts": ["가후", "채옹", "이숙"], "a": 0, "explain": "가후는 \"달아나면 정장 하나에게도 잡힌다\"며 장안을 치게 했어요."}]},
+    {"do": [{"quiz": "복습 3 · 역사에서 동탁을 칠 조서를 직접 쓴 대신은?", "opts": ["사손서", "채옹", "이숙"], "a": 0, "explain": "사손서가 조서를 써서 여포에게 줬어요. 왕윤과 함께 꾀한 대신이에요."}]},
+    {"do": [{"say": "narr", "text": "시즌 1 끝! 다음은 <em>시즌 2 · 군웅할거</em>예요. 처음부터 다시 보려면 아래 버튼을, 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}
