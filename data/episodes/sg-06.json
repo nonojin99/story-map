@@ -1,0 +1,136 @@
+{
+  "id": "sg-06",
+  "series": "삼국지",
+  "title": "6화 · 옥새와 백마 장군",
+  "map": "han",
+  "bar": ["sun", "jing"],
+  "card": "카드뉴스 「삼국지 6화 · 옥새와 백마 장군」",
+  "intro": "폐허가 된 낙양, 우물 위로 오색 기운이 피었어요. 우물 속엔 무엇이 있을까요? 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "우물 속의 도장", "서기 191년"], "card": ["장면 1", "우물 속의 도장", "소설 속 건장전 터"]},
+      {"paint": "dong", "near": "changan", "r": 40},
+      {"paint": "coal", "near": "suanzao", "r": 30},
+      {"paint": "sun", "near": "luoyang", "r": 12},
+      {"paint": "jing", "near": "xiangyang", "r": 44},
+      {"spawn": "dz", "char": "dongzhuo", "at": "changan", "pips": 6},
+      {"spawn": "ysh", "char": "yuanshu", "at": {"place": "luyang", "dx": 4, "dy": 10}, "pips": 3, "size": 0.8},
+      {"cam": "luoyang", "dx": 10, "dy": 4, "w": 90, "wait": true},
+      {"spawn": "sj", "char": "sunjian", "at": {"place": "luoyang", "dx": 8, "dy": 6}, "pips": 4},
+      {"focus": ["sj"]},
+      {"say": "narr", "text": "불탄 궁궐 <em>건장전</em> 터. 손견의 군사가 우물에서 궁녀를 건졌어요. 목에 비단 주머니가 걸려 있었어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"quiz": "비단 주머니 속엔 무엇이 들어 있었을까요?", "opts": ["황제의 도장", "동탁의 편지", "금덩이"], "a": 0,
+       "explain": "진시황 이래 대대로 물려 온 황제의 도장, <b>전국옥새</b>였어요."}
+    ]},
+    {"do": [
+      {"burst": "luoyang", "color": "#e9c46a"},
+      {"say": "narr", "text": "<em>전국옥새</em>를 손에 넣은 손견은 그것을 몰래 감췄어요.", "chip": "소설 장면", "tip": "<b>옥새</b> = 옥으로 만든 황제의 도장. 황제의 증표예요."}
+    ]},
+    {"do": [
+      {"scene": [2, "칼을 뽑다", "191년"], "card": ["장면 2", "칼을 뽑다", "소설 속 제후 막사"]},
+      {"spawn": "ys", "char": "yuanshao", "at": {"place": "luoyang", "dx": 40, "dy": -14}, "pips": 4, "side": "coal"},
+      {"walk": "ys", "to": {"place": "luoyang", "dx": 24, "dy": -6}, "ms": 900},
+      {"focus": ["sj", "ys"]},
+      {"bang": "ys"},
+      {"say": "yuanshao", "text": "\"옥새를 내놓으시오!\"", "chip": "소설 장면", "tip": "원소와 같은 고향인 군사 하나가 몰래 일러바쳤어요."}
+    ]},
+    {"do": [
+      {"bang": "sj"},
+      {"say": "sunjian", "text": "\"옥새를 숨겼다면 칼과 화살에 죽으리라!\"", "chip": "소설 장면", "tip": "원소와 손견이 칼을 뽑았지만, 제후들이 뜯어말렸어요."}
+    ]},
+    {"do": [
+      {"walk": "sj", "to": {"place": "luyang", "dx": 14, "dy": 4}, "ms": 1300},
+      {"paint": "han", "near": "luoyang", "r": 12},
+      {"say": "narr", "text": "손견은 그날로 진을 걷고 낙양을 떠났어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"scene": [3, "백마 장군", "191~192년"], "card": ["장면 3", "백마 장군", "소설 속 반하 싸움"]},
+      {"paint": "gongsun", "near": "ji", "r": 40},
+      {"paint": "coal", "near": "ye", "r": 26},
+      {"walk": "ys", "to": {"place": "ye", "dx": -4, "dy": 4}, "ms": 10},
+      {"cam": "jieqiao", "dx": 2, "dy": 2, "w": 90, "wait": true},
+      {"spawn": "gsz", "char": "gongsunzan", "at": {"place": "jieqiao", "dx": 6, "dy": -10}, "pips": 4},
+      {"spawn": "wc", "char": "wenchou", "at": {"place": "jieqiao", "dx": -12, "dy": 6}, "pips": 3},
+      {"focus": ["gsz", "wc"]},
+      {"say": "narr", "text": "북쪽 반하에선 원소와 <em>공손찬</em>이 맞붙었어요.", "tip": "공손찬은 흰 말 기병으로 이름난 '백마 장군'."}
+    ]},
+    {"do": [
+      {"walk": "wc", "to": {"place": "jieqiao", "dx": 0, "dy": -2}, "ms": 700},
+      {"bang": "gsz"},
+      {"say": "narr", "text": "원소의 장수 <em>문추</em>에게 쫓기던 공손찬이 그만 말에서 굴러떨어졌어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"spawn": "zy", "char": "zhaoyun", "at": {"place": "jieqiao", "dx": 22, "dy": 10}},
+      {"walk": "zy", "to": {"place": "jieqiao", "dx": 12, "dy": 2}, "ms": 700},
+      {"focus": ["gsz", "wc", "zy"]},
+      {"bang": "zy"},
+      {"say": "narr", "text": "그때 젊은 장수 <em>조운</em>이 나타나 문추와 50~60합을 겨뤄 공손찬을 구했어요.", "chip": "소설 장면", "tip": "조운이 공손찬을 따른 건 역사에도 있어요."}
+    ]},
+    {"do": [
+      {"walk": "wc", "to": {"place": "jieqiao", "dx": -9, "dy": 5}, "ms": 900},
+      {"say": "narr", "text": "훗날 유비의 오른팔이 될 장수가 처음 이름을 알린 순간이었어요.", "tip": "조운의 자는 자룡. 그래서 '조자룡'이라고도 불러요."}
+    ]},
+    {"do": [
+      {"scene": [4, "형주 원정", "191년"], "card": ["장면 4", "형주 원정", "손견, 유표를 치다"]},
+      {"cam": "xiangyang", "dx": 6, "dy": -18, "w": 130, "wait": true},
+      {"spawn": "lbi", "char": "liubiao", "at": {"place": "xiangyang", "dx": -6, "dy": 4}, "pips": 4},
+      {"spawn": "hz", "char": "huangzu", "at": {"place": "xiangyang", "dx": 8, "dy": -16}, "pips": 3, "size": 0.9},
+      {"focus": ["sj", "ysh", "lbi", "hz"]},
+      {"say": "narr", "text": "손견은 <em>원술</em>과 손잡고 형주의 <em>유표</em>를 쳤어요.", "tip": "<b>형주</b> = 장강 가운데쯤의 넓은 땅."}
+    ]},
+    {"do": [
+      {"walk": "sj", "to": {"place": "xiangyang", "dx": 10, "dy": -18}, "ms": 1500},
+      {"bang": "hz"},
+      {"walk": "hz", "to": {"place": "xiangyang", "dx": 10, "dy": 2}, "ms": 800},
+      {"pips": "hz", "n": 1},
+      {"paint": "sun", "near": {"place": "xiangyang", "dx": 8, "dy": -24}, "r": 14},
+      {"say": "narr", "text": "유표의 장수 <em>황조</em>를 무찌르고 이기고 또 이겼어요. 손견은 양양성을 에워쌌어요.", "tip": "<b>양양</b> = 형주의 중심 성."}
+    ]},
+    {"do": [
+      {"walk": "sj", "to": {"place": "xiangyang", "dx": -2, "dy": 16}, "ms": 1100},
+      {"focus": ["sj"]},
+      {"say": "narr", "text": "어느 밤, 손견은 몇 기만 거느리고 <em>현산</em>으로 말을 달렸어요.", "tip": "<b>기</b> = 말 탄 군사를 세는 말. 현산은 양양 남쪽의 산이에요."}
+    ]},
+    {"do": [
+      {"scene": [5, "잠깐! 옥새 이야기", "역사 확인"], "card": ["잠깐!", "옥새 이야기,", "진짜일까?"]},
+      {"focus": ["sj", "ysh"]},
+      {"say": "narr", "text": "역사책도 손견이 옥새를 얻었다고 적었어요. 그런데 <em>원술</em>이 손견의 아내를 붙잡아 옥새를 빼앗았대요.", "tip": "『오서』와 『후한서』의 기록이에요."}
+    ]},
+    {"do": [
+      {"say": "narr", "text": "학자 <em>배송지</em>는 \"충신 손견이 숨겼을 리 없다\"고 의심했어요. 거짓 맹세는 기록에 없어요.", "tip": "<b>배송지</b> = 정사 삼국지에 주석을 단 학자."}
+    ]},
+    {"do": [
+      {"scene": [6, "현산의 화살", "191년"], "card": ["장면 6", "현산의 화살", "소설 속 현산"]},
+      {"focus": ["sj"]},
+      {"cam": "xiangyang", "dx": -2, "dy": 14, "w": 80, "wait": true},
+      {"burst": {"place": "xiangyang", "dx": -2, "dy": 16}, "color": "#c0392b"},
+      {"bang": "sj"},
+      {"fall": "sj"},
+      {"say": "narr", "text": "숲에서 돌과 화살이 비 오듯 쏟아졌어요. 맹세 그대로, 손견은 서른일곱에 숨을 거뒀어요.", "chip": "소설 장면", "tip": "현산에서 목숨을 잃은 건 역사도 같아요."}
+    ]},
+    {"do": [
+      {"cam": "xiangyang", "dx": 72, "dy": 0, "w": 220, "wait": true},
+      {"spawn": "sc", "char": "sunce", "at": {"place": "xiangyang", "dx": 10, "dy": 16}, "size": 0.9},
+      {"focus": ["sc"]},
+      {"say": "narr", "text": "열일곱 살 <em>손책</em>이 아버지의 관을 모셨어요.", "tip": "소설에선 사로잡은 적장 황조를 내주고 시신을 되찾았어요."}
+    ]},
+    {"do": [
+      {"hide": "sj"},
+      {"walk": "sc", "to": {"place": "qua", "dx": 0, "dy": 6}, "ms": 2200},
+      {"say": "narr", "text": "손견은 동쪽 <em>곡아</em>에 묻혔어요. 강동의 호랑이는 그렇게 떠났어요.", "tip": "<b>곡아</b> = 장강 하류, 손씨 집안의 고향 근처."}
+    ]},
+    {"do": [
+      {"cam": "changan", "dx": 0, "dy": 0, "w": 90, "wait": true},
+      {"spawn": "wy", "char": "wangyun", "at": {"place": "changan", "dx": 16, "dy": 10}, "size": 0.9},
+      {"focus": ["dz", "wy"]},
+      {"bang": "dz"},
+      {"say": "narr", "text": "장안의 동탁은 더 포악해졌어요. 늙은 대신 <em>왕윤</em>이 그를 노렸어요. 소설은 그 칼끝에 한 여인을 세웁니다.", "chip": "다음 화 예고"}
+    ]},
+    {"do": [{"focus": null}, {"cam": "luoyang", "dx": 30, "dy": 10, "w": 300}, {"quiz": "복습 1 · 소설에서 우물 속 주머니에 들어 있던 것은?", "opts": ["전국옥새", "동탁의 편지", "황제의 칼"], "a": 0, "explain": "대대로 물려 온 황제의 도장, 전국옥새였어요."}]},
+    {"do": [{"quiz": "복습 2 · 문추에게 쫓기던 공손찬을 구한 젊은 장수는?", "opts": ["조운", "관우", "조홍"], "a": 0, "explain": "조운(조자룡)이 문추와 50~60합을 겨뤄 공손찬을 구했어요."}]},
+    {"do": [{"quiz": "복습 3 · 손견이 목숨을 잃은 곳은?", "opts": ["현산", "호뢰관", "곡아"], "a": 0, "explain": "양양 남쪽 현산에서 돌과 화살에 쓰러졌어요. 곡아는 묻힌 곳이에요."}]},
+    {"do": [{"say": "narr", "text": "6화 끝! 7화로 가려면 아래 버튼을, 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}
