@@ -18,7 +18,8 @@ portraits/*.webp         얼굴 말 이미지 (카드뉴스 그림에서 오림)
 tools/build_geo.py       지도 생성 스크립트 (Natural Earth + 군 치소 좌표 보로노이)
 ```
 
-새 회차는 **대본 JSON만 추가**하면 돼요. 엔진은 그대로.
+새 회차는 **대본 JSON을 추가**하고 `data/episodes/index.json` 목록에 한 줄(`id`·`series`·`title`·`when`) 넣으면 돼요. 엔진은 그대로.
+화면 위 **회차 ☰** 버튼으로 목록이 열리고, 회차 끝 버튼은 목록의 다음 회차로 이어져요.
 
 ## 대본 형식
 

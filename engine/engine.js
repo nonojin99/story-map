@@ -7,7 +7,7 @@ const el = (t, a = {}, p = svg) => { const e = document.createElementNS(NS, t); 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const getJSON = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 
-let M, CH, EP;                       // 지도, 인물, 회차
+let M, CH, EP, IDX = [];             // 지도, 인물, 회차, 회차 목록(data/episodes/index.json)
 // 녹화 모드(?rec=1): 탭 없이 저절로 재생. "reel":true 비트만 보여 주고 나머지는 즉시 실행(FAST). ?rec=all 이면 전부.
 const REC = new URLSearchParams(location.search).get('rec'); let FAST = false;
 const cells = {}, cellXY = {}, cellState = {}, tokens = [], fires = {};
@@ -117,7 +117,7 @@ function say(who, html, { tip, chip } = {}) {
   document.querySelector('.dlg').classList.remove('tall');
   $('tip').style.display = tip ? 'block' : 'none'; $('tip').innerHTML = tip || ''; $('opts').style.display = 'none';
   clearInterval(typing); full = html; const plain = html.replace(/<[^>]+>/g, ''); let k = 0; $('say').textContent = '';
-  typing = setInterval(() => { k++; $('say').textContent = plain.slice(0, k); if (k >= plain.length) { clearInterval(typing); typing = null; $('say').innerHTML = full; } }, 28);
+  typing = setInterval(() => { k++; $('say').textContent = plain.slice(0, k); if (k >= plain.length) { clearInterval(typing); typing = null; $('say').innerHTML = full; } }, REC ? 22 : 28);
 }
 function ask(q, opts, right, explain) {
   say('quiz', q); document.querySelector('.dlg').classList.add('tall');
@@ -173,40 +173,58 @@ async function recPlay() {
     if (FAST) continue;
     while (typing) await sleep(50);
     const n = $('say').textContent.length + ($('tip').style.display === 'block' ? $('tip').textContent.length * .7 : 0);
-    await sleep(1200 + n * 55);
+    await sleep(600 + n * 32);
   }
   FAST = false;
   if (EP.reelEnd) await titleCard(EP.reelEnd, 3000);
   window.__done = true;
 }
 
+// ---------- 회차 고르기 ----------
+const nextEp = () => { const k = IDX.findIndex(e => e.id === EP.id); return k >= 0 ? IDX[k + 1] : undefined; };
+function epMenu() {
+  const box = $('eplist'), ul = $('epitems'); ul.innerHTML = '';
+  let ser = '';
+  IDX.forEach(e => {
+    if (e.series !== ser) { ser = e.series; const h = document.createElement('li'); h.className = 'ser'; h.textContent = ser; ul.appendChild(h); }
+    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = `<b>${e.title}</b><span>${e.when || ''}</span>`; if (e.id === EP.id) { b.classList.add('cur'); b.setAttribute('aria-current', 'true'); }
+    b.onclick = () => { if (e.id === EP.id) box.hidden = true; else location.hash = e.id; };
+    li.appendChild(b); ul.appendChild(li); });
+  $('epBtn').onclick = () => { box.hidden = !box.hidden; if (!box.hidden) ul.querySelector('.cur')?.focus(); };
+  $('epClose').onclick = () => { box.hidden = true; $('epBtn').focus(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) $('epClose').click(); });
+  $('epBtn').hidden = IDX.length < 2;
+}
+
 let i = -1, busy = false;
 async function next() {
   if (busy) return;
   if (typing) { clearInterval(typing); typing = null; $('say').innerHTML = full; return; }
-  if (i >= EP.beats.length - 1) { location.reload(); return; }
+  if (i >= EP.beats.length - 1) { const nx = nextEp(); if (nx) location.hash = nx.id; else location.reload(); return; }
   busy = true; $('nextBtn').disabled = true; i++;
   [...$('prog').children].forEach((x, k) => x.classList.toggle('on', k <= i));
   try { for (const a of EP.beats[i].do) await run(a); } catch (e) { console.error(e); }
   const isQ = $('opts').style.display === 'flex';
   busy = false; $('nextBtn').disabled = false;
-  $('nextBtn').textContent = i >= EP.beats.length - 1 ? '처음부터 ↺' : (isQ ? '계속 ▶' : '다음 ▶');
+  $('nextBtn').textContent = i >= EP.beats.length - 1 ? (nextEp() ? '다음 화 ▶' : '처음부터 ↺') : (isQ ? '계속 ▶' : '다음 ▶');
 }
 
 (async () => {
   try {
     const epId = (location.hash.slice(1) || 'sg-01').replace(/[^a-z0-9-]/gi, '');
     EP = await getJSON(`data/episodes/${epId}.json`);
-    [M, CH] = await Promise.all([getJSON(`data/maps/${EP.map}.json`), getJSON('data/characters.json')]);
+    [M, CH, IDX] = await Promise.all([getJSON(`data/maps/${EP.map}.json`), getJSON('data/characters.json'), getJSON('data/episodes/index.json').then(d => d.episodes, () => [])]);
     EP.scenes = Math.max(...EP.beats.flatMap(b => b.do.filter(a => a.scene).map(a => a.scene[0])));
     document.title = `스토리 지도 · ${EP.series} ${EP.title}`;
     $('scn').textContent = EP.series; $('stitle').textContent = EP.title;
     drawMap(); new ResizeObserver(applyVB).observe(svg); applyVB(); bar();
     EP.beats.forEach(() => $('prog').appendChild(document.createElement('i')));
     if (REC) { document.body.classList.add('rec'); window.__recStart = recPlay; window.__recReady = true; return; }
+    epMenu();
     say('narr', EP.intro);
     $('nextBtn').disabled = false; $('nextBtn').onclick = next;
-    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') next(); });
+    document.addEventListener('keydown', e => { if ((e.key === 'ArrowRight' || e.key === ' ') && $('eplist').hidden && !e.target.closest('button')) next(); });
   } catch (e) {
     console.error(e); $('say').textContent = '회차를 불러오지 못했어요: ' + e.message;
   }
