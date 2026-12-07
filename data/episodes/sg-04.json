@@ -1,0 +1,155 @@
+{
+  "id": "sg-04",
+  "series": "삼국지",
+  "title": "4화 · 사수관·호뢰관",
+  "map": "han",
+  "bar": ["coal", "dong"],
+  "card": "카드뉴스 「삼국지 4화 · 사수관·호뢰관」",
+  "intro": "연합군 앞을 동탁의 장수 화웅이 막아섰어요. 누가 화웅을 꺾을까요? 탭해서 시작하세요.",
+  "beats": [
+    {"do": [
+      {"scene": [1, "술이 식기 전에", "서기 190년"], "card": ["장면 1", "술이 식기 전에", "소설 속 사수관 앞"]},
+      {"paint": "dong", "near": "luoyang", "r": 34},
+      {"paint": "coal", "near": "suanzao", "r": 34},
+      {"spawn": "dz", "char": "dongzhuo", "at": "luoyang", "pips": 6, "size": 0.9},
+      {"cam": "hulao", "dx": 26, "w": 90, "wait": true},
+      {"spawn": "hx", "char": "huaxiong", "at": {"place": "hulao", "dx": 14, "dy": 6}, "pips": 5},
+      {"spawn": "ys", "char": "yuanshao", "at": {"place": "hulao", "dx": 40, "dy": -16}, "pips": 4, "size": 0.8, "side": "coal"},
+      {"spawn": "ysh", "char": "yuanshu", "at": {"place": "hulao", "dx": 44, "dy": 12}, "pips": 3, "size": 0.8},
+      {"spawn": "cc", "char": "caocao", "at": {"place": "hulao", "dx": 56, "dy": -2}, "pips": 2, "size": 0.8, "side": "coal"},
+      {"spawn": "gy", "char": "guanyu", "at": {"place": "hulao", "dx": 32, "dy": 10}, "size": 0.8},
+      {"focus": ["hx", "ys", "ysh", "cc"]},
+      {"bang": "hx"},
+      {"say": "narr", "text": "낙양 동쪽 <em>사수관</em>. 소설 속 동탁의 장수 <em>화웅</em>이 연합군 장수들을 잇달아 베었어요.", "chip": "소설 장면", "tip": "<b>관문</b> = 길목을 막아 지키는 성문."}
+    ]},
+    {"do": [
+      {"focus": ["gy", "ysh", "cc"]},
+      {"bang": "gy"},
+      {"say": "narr", "text": "그때 붉은 얼굴의 <em>관우</em>가 나섰어요. \"제가 화웅을 베어 오겠습니다.\"", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"say": "yuanshu", "text": "\"활 쏘는 졸병이 감히?\"", "chip": "소설 장면", "tip": "관우는 이때 유비 밑의 낮은 무관이었어요."}
+    ]},
+    {"do": [
+      {"say": "caocao", "text": "\"풍채가 범상치 않소. 한번 보내 봅시다.\"", "chip": "소설 장면", "tip": "<b>풍채</b> = 겉으로 보이는 사람의 생김새와 기운."}
+    ]},
+    {"do": [
+      {"quiz": "조조가 관우에게 따뜻한 술을 따라 주었어요. 관우는 어떻게 했을까요?", "opts": ["단숨에 마시고 나갔다", "잔을 내려놓고 나갔다", "술을 땅에 쏟았다"], "a": 1,
+       "explain": "관우는 잔을 내려놓고 말에 올랐어요. 돌아와서 마시겠다는 뜻이었어요."}
+    ]},
+    {"do": [
+      {"say": "guanyu", "text": "\"술은 잠시 두시오. 금방 다녀오겠소.\"", "chip": "소설 장면"},
+      {"walk": "gy", "to": {"place": "hulao", "dx": 22, "dy": 8}, "ms": 700},
+      {"bang": "hx"},
+      {"fall": "hx"}
+    ]},
+    {"do": [
+      {"walk": "gy", "to": {"place": "hulao", "dx": 32, "dy": 10}, "ms": 700},
+      {"say": "narr", "text": "북소리가 뚝 그치고 관우가 돌아왔어요. 화웅의 머리를 내던졌을 때, 잔 속의 술은 아직 따뜻했어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"scene": [2, "역사 속 화웅", "191년"], "card": ["장면 2", "역사 속 화웅", "191년, 양인"]},
+      {"hide": "hx"},
+      {"focus": null},
+      {"cam": "yangren", "dx": 2, "dy": 10, "w": 90, "wait": true},
+      {"spawn": "hx2", "char": "huaxiong", "at": {"place": "yangren", "dx": -2, "dy": 6}, "pips": 4},
+      {"spawn": "sj", "char": "sunjian", "at": {"place": "luyang", "dx": 4, "dy": 6}, "pips": 3},
+      {"focus": ["hx2", "sj"]},
+      {"say": "narr", "text": "그런데 역사에서 화웅을 벤 사람은 관우가 아니에요."}
+    ]},
+    {"do": [
+      {"walk": "sj", "to": {"place": "yangren", "dx": 8, "dy": 14}, "ms": 1100},
+      {"bang": "hx2"},
+      {"fall": "hx2"},
+      {"say": "narr", "text": "191년 양인 싸움에서 <em>손견</em>이 화웅 등의 목을 베어 내걸었어요.", "tip": "<b>양인</b> = 낙양 남쪽의 작은 성."}
+    ]},
+    {"do": [
+      {"scene": [3, "천하무적 여포", "190년"], "card": ["장면 3", "천하무적 여포", "소설 속 호뢰관"]},
+      {"hide": "hx2"},
+      {"walk": "sj", "to": {"place": "luyang", "dx": 4, "dy": 6}, "ms": 10},
+      {"focus": null},
+      {"cam": "hulao", "dx": 26, "w": 90, "wait": true},
+      {"spawn": "lb2", "char": "lubu", "at": {"place": "hulao", "dx": 14, "dy": 6}, "pips": 6, "side": "dong"},
+      {"spawn": "gsz", "char": "gongsunzan", "at": {"place": "hulao", "dx": 32, "dy": -18}, "pips": 3, "size": 0.8},
+      {"spawn": "lb", "char": "liubei", "at": {"place": "hulao", "dx": 36, "dy": 18}, "size": 0.8},
+      {"spawn": "zf", "char": "zhangfei", "at": {"place": "hulao", "dx": 24, "dy": 16}, "size": 0.8},
+      {"focus": ["lb2", "gsz", "lb", "gy", "zf"]},
+      {"bang": "lb2"},
+      {"say": "narr", "text": "다음 관문 <em>호뢰관</em>에선 적토마를 탄 천하무적 <em>여포</em>가 나왔어요.", "chip": "소설 장면", "tip": "<b>적토마</b> = 하루 천 리를 달린다는 붉은 말."}
+    ]},
+    {"do": [
+      {"walk": "gsz", "to": {"place": "hulao", "dx": 22, "dy": -2}, "ms": 700},
+      {"bang": "lb2"},
+      {"walk": "gsz", "to": {"place": "hulao", "dx": 50, "dy": -20}, "ms": 900},
+      {"say": "narr", "text": "공손찬이 맞섰다가 쫓겨 달아났어요. 여포가 그 뒤를 바짝 쫓았어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"quiz": "여포를 막아선 사람은 누구였을까요?", "opts": ["장비 혼자", "유비·관우·장비 셋", "원소의 군사들"], "a": 1,
+       "explain": "장비가 먼저 뛰어들고, 관우와 유비가 이어 달려들었어요. 셋이서 여포 하나를 막았어요."}
+    ]},
+    {"do": [
+      {"walk": "zf", "to": {"place": "hulao", "dx": 18, "dy": 16}, "ms": 700},
+      {"bang": "zf"},
+      {"say": "narr", "text": "고리눈의 <em>장비</em>가 뛰어들었어요. 50합을 싸워도 승부가 나지 않았어요.", "chip": "소설 장면", "tip": "<b>합</b> = 무기를 맞부딪친 횟수."}
+    ]},
+    {"do": [
+      {"par": [
+        {"walk": "gy", "to": {"place": "hulao", "dx": 22, "dy": -4}, "ms": 700},
+        {"walk": "lb", "to": {"place": "hulao", "dx": 26, "dy": 8}, "ms": 800}
+      ]},
+      {"bang": "lb2"},
+      {"say": "narr", "text": "관우가, 이어 유비가 쌍검을 들고 뛰어들었어요. 소설 속 <em>삼영전여포</em> 장면이에요.", "chip": "소설 장면", "tip": "<b>삼영전여포</b> = 세 영웅이 여포와 싸우다."}
+    ]},
+    {"do": [
+      {"walk": "lb2", "to": {"place": "luoyang", "dx": 8, "dy": -4}, "ms": 1200},
+      {"say": "narr", "text": "셋에게 밀린 여포는 말머리를 돌려 낙양 쪽으로 물러났어요.", "chip": "소설 장면"}
+    ]},
+    {"do": [
+      {"scene": [4, "잠깐! 같은 관문?", "역사 확인"], "card": ["잠깐!", "사수관과 호뢰관", "다른 곳일까?"]},
+      {"focus": ["lb2", "sj"]},
+      {"cam": "hulao", "dx": 0, "dy": 10, "w": 120, "wait": true},
+      {"say": "narr", "text": "사실 사수관과 호뢰관은 <em>같은 관문</em>이에요. '사수관'은 훗날 붙은 이름이에요.", "tip": "소설은 한 관문을 두 곳처럼 나눠 싸움을 두 번 보여 줬어요."}
+    ]},
+    {"do": [
+      {"burst": "yangren"},
+      {"say": "narr", "text": "실제 큰 싸움터는 낙양 남쪽 <em>양인</em>이었어요. 삼형제가 여포와 싸웠다는 기록은 없어요."}
+    ]},
+    {"do": [
+      {"scene": [5, "호랑이의 맹세", "191년"], "card": ["장면 5", "호랑이의 맹세", "역사 속 손견"]},
+      {"cam": "luyang", "dx": -2, "dy": -6, "w": 90, "wait": true},
+      {"walk": "ysh", "to": {"place": "luyang", "dx": -10, "dy": -10}, "ms": 900},
+      {"walk": "sj", "to": {"place": "yangren", "dx": 8, "dy": 14}, "ms": 300},
+      {"focus": ["sj", "ysh"]},
+      {"say": "narr", "text": "원술은 손견이 너무 커질까 봐 군량을 보내지 않았어요.", "tip": "<b>군량</b> = 군사들이 먹을 식량."}
+    ]},
+    {"do": [
+      {"walk": "sj", "to": {"place": "luyang", "dx": 8, "dy": -2}, "ms": 1400},
+      {"bang": "sj"},
+      {"pips": "sj", "n": 4},
+      {"say": "narr", "text": "손견은 밤길 백여 리를 달려가 원술을 꾸짖고 군량을 받아 냈어요."}
+    ]},
+    {"do": [
+      {"cam": "yangren", "dx": 0, "dy": 2, "w": 80, "wait": true},
+      {"walk": "sj", "to": {"place": "yangren", "dx": 8, "dy": 14}, "ms": 900},
+      {"spawn": "lj", "char": "lijue", "at": "luoyang", "size": 0.8},
+      {"walk": "lj", "to": {"place": "yangren", "dx": -8, "dy": 12}, "ms": 1100},
+      {"focus": ["sj", "lj"]},
+      {"say": "narr", "text": "동탁은 손견이 두려웠어요. 사신 <em>이각</em>을 보내 화친하자고 했어요.", "tip": "<b>화친</b> = 싸움을 멈추고 사이좋게 지냄."}
+    ]},
+    {"do": [
+      {"bang": "sj"},
+      {"say": "sunjian", "text": "\"네 삼족을 멸하기 전엔 눈을 감지 못한다.\"", "tip": "<b>삼족</b> = 부모·형제·처자의 집안 전체."}
+    ]},
+    {"do": [
+      {"walk": "lj", "to": {"place": "luoyang", "dx": 0, "dy": 6}, "ms": 900},
+      {"cam": "luoyang", "dx": -12, "dy": 0, "w": 160, "wait": true},
+      {"focus": ["dz"]},
+      {"bang": "dz"},
+      {"say": "dongzhuo", "text": "\"낙양을 버리고 장안으로 간다.\"", "chip": "다음 화 예고", "tip": "소설 속 동탁의 말. 한나라의 수도가 불길에 휩싸일 차례였어요."}
+    ]},
+    {"do": [{"focus": null}, {"cam": "luoyang", "dx": 14, "dy": 6, "w": 200}, {"quiz": "복습 1 · 역사에서 화웅을 벤 사람은?", "opts": ["관우", "손견", "여포"], "a": 1, "explain": "191년 양인 싸움에서 손견이 화웅을 베었어요. 관우의 술 이야기는 소설이에요."}]},
+    {"do": [{"quiz": "복습 2 · 사수관과 호뢰관은 어떤 사이일까요?", "opts": ["멀리 떨어진 두 관문", "같은 관문", "장안의 두 성문"], "a": 1, "explain": "같은 관문이에요. '사수관'은 훗날 붙은 이름이에요."}]},
+    {"do": [{"quiz": "복습 3 · 손견이 \"삼족을 멸하겠다\"며 돌려보낸 동탁의 사신은?", "opts": ["이각", "화웅", "진궁"], "a": 0, "explain": "동탁은 이각을 보내 화친을 청했지만, 손견은 단칼에 거절했어요."}]},
+    {"do": [{"say": "narr", "text": "4화 끝! 5화로 가려면 아래 버튼을, 다른 회차는 위의 <em>회차</em> 버튼을 누르세요."}]}
+  ]
+}
